@@ -103,16 +103,6 @@ Type `/exit` to leave Claude Code.
 
 ## Step 4: Add the permissions
 
-### My setup
-
-This is my real settings file, with anything private removed: [settings.example.json](settings.example.json).
-
-```json
-PASTE_FROM_REAL_FILE
-```
-
-<!-- AA: explain each of your own rules here, one bullet per line, after the real file is added -->
-
 ### A starter version you can copy
 
 If your file is empty, paste this whole block in. Replace `computer-use` with your server's name from Step 3.
