@@ -74,7 +74,7 @@ In TextEdit, turn off **Edit → Substitutions → Smart Quotes**. These are the
         "hooks": [
           {
             "type": "command",
-            "command": "afplay /System/Library/Sounds/Glass.aiff; osascript -e 'display notification \"Finished. Waiting for your reply\" with title \"Claude Code\"'"
+            "command": "case \"$(ps -o args= -p $PPID) \" in *\" -p \"*|*\" --print \"*) exit 0;; esac; afplay /System/Library/Sounds/Glass.aiff; osascript -e 'display notification \"Finished. Waiting for your reply\" with title \"Claude Code\"'"
           }
         ]
       }
@@ -85,7 +85,7 @@ In TextEdit, turn off **Edit → Substitutions → Smart Quotes**. These are the
         "hooks": [
           {
             "type": "command",
-            "command": "afplay /System/Library/Sounds/Sosumi.aiff; osascript -e 'display notification \"Needs your permission\" with title \"Claude Code\"'"
+            "command": "case \"$(ps -o args= -p $PPID) \" in *\" -p \"*|*\" --print \"*) exit 0;; esac; afplay /System/Library/Sounds/Sosumi.aiff; osascript -e 'display notification \"Needs your permission\" with title \"Claude Code\"'"
           }
         ]
       }
@@ -96,7 +96,7 @@ In TextEdit, turn off **Edit → Substitutions → Smart Quotes**. These are the
 
 If the file is empty, paste the whole block. If it already has settings, add only the `"hooks"` part inside the outer `{ }`, separated by a comma.
 
-`Stop` plays **Glass** when a reply finishes. `Notification` with `permission_prompt` plays **Sosumi** when Claude needs your approval. Each also shows a Mac banner.
+`Stop` plays **Glass** when a reply finishes. `Notification` with `permission_prompt` plays **Sosumi** when Claude needs your approval. Each also shows a Mac banner. The `case ... esac` part at the start keeps background runs (`claude -p`) silent, so scripts that call Claude many times don't chime over and over.
 
 Check for typos (no error means it's fine):
 

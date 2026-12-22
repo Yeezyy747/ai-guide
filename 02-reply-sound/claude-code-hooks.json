@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "afplay /System/Library/Sounds/Glass.aiff; osascript -e 'display notification \"Finished. Waiting for your reply\" with title \"Claude Code\"'"
+            "command": "case \"$(ps -o args= -p $PPID) \" in *\" -p \"*|*\" --print \"*) exit 0;; esac; afplay /System/Library/Sounds/Glass.aiff; osascript -e 'display notification \"Finished. Waiting for your reply\" with title \"Claude Code\"'"
           }
         ]
       }
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "afplay /System/Library/Sounds/Sosumi.aiff; osascript -e 'display notification \"Needs your permission\" with title \"Claude Code\"'"
+            "command": "case \"$(ps -o args= -p $PPID) \" in *\" -p \"*|*\" --print \"*) exit 0;; esac; afplay /System/Library/Sounds/Sosumi.aiff; osascript -e 'display notification \"Needs your permission\" with title \"Claude Code\"'"
           }
         ]
       }
