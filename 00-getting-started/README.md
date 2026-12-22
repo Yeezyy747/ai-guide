@@ -1,3 +1,5 @@
+### (P.S. Windows version coming soon! pester me at ayan1arvind@gmail.com if you want it quicker lol or have any questions)
+
 # Chapter 0: Getting started
 
 **Time:** about 20 minutes · **Level:** total beginner · **Works on:** macOS
