@@ -19,7 +19,7 @@ A typo in `settings.json` makes Claude Code ignore or complain about the file; i
 No. Updates don't touch `~/.claude/settings.json`.
 
 **Do the hooks work in the Claude desktop app or on claude.ai?**
-The hooks in Chapter 2 run in Claude Code. For claude.ai in Chrome, use the Chrome extension in Chapter 2, Part B.
+The hooks in Chapter 2 run in Claude Code. For claude.ai in Chrome, use the extension in Chapter 2, Part B. For the desktop app's chat, see the experimental watcher in Part C.
 
 **Is this an official Anthropic project?**
 No. It's a personal guide. It links to Anthropic's official docs wherever it can.

@@ -8,6 +8,8 @@ Chapter 1 removes some of the "Can I do this?" prompts Claude Code shows you. Th
 - **Typing and clicking reach everything on screen.** A tool that can type and click on your computer can reach your email, your bank tab, and your settings, not just your project.
 - **`bypassPermissions` mode skips almost all prompts.** Anthropic's docs say to use it only in isolated environments like containers or virtual machines. This guide does not recommend it on your everyday computer.
 
+**Deny rules are not a full safety net.** A rule like `Read(~/.ssh/**)` or `Bash(rm -rf *)` covers that tool and pattern only. A tool that types and clicks on your screen can do the same things another way.
+
 ## How to keep it under control
 
 1. **Allow tools by name, not everything.** `"mcp__puppeteer__*"` allows one server's tools. A bare `"*"` allow is ignored by Claude Code anyway, and that is a good thing.
