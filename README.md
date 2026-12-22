@@ -13,7 +13,16 @@ A hands-on, growing guide to getting more out of AI tools, starting with Claude 
 
 More chapters are coming.
 
+## How to use this guide
+
+1. Read [SAFETY.md](SAFETY.md) (2 minutes).
+2. Pick a chapter. Each one starts with what you'll build and what you need, then walks you through numbered steps. Copy the commands from the grey boxes exactly.
+3. Every chapter ends with a "Check it worked" step, a table of common problems and how to undo everything.
+4. Stuck on a word? It's in the [Glossary](GLOSSARY.md).
+
 ## Words used in this guide
+
+The most important ones are below. The full list is in the [Glossary](GLOSSARY.md).
 
 - **Claude Code:** Anthropic's AI coding assistant that runs in your terminal and can edit files and run commands.
 - **settings.json:** the file where Claude Code keeps your preferences, at `~/.claude/settings.json` (`~` means your home folder).
@@ -27,6 +36,10 @@ More chapters are coming.
 - macOS (the sound commands use `afplay`, which ships with macOS)
 - [Claude Code](https://code.claude.com/docs/en/setup) installed and signed in
 - Google Chrome, for chapter 2's extension
+
+## For the author: tracking views
+
+This repo saves its own view and visitor stats every day. See [ANALYTICS.md](ANALYTICS.md).
 
 ## License
 

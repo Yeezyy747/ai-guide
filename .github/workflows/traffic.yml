@@ -1,0 +1,32 @@
+# Saves this repo's traffic stats every day so they're kept past GitHub's 14-day limit.
+# Setup steps: see ANALYTICS.md
+name: Save traffic stats
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # every day at 6:17 AM UTC (12:17 AM US Central)
+  workflow_dispatch:        # adds a "Run workflow" button so you can run it any time
+
+permissions:
+  contents: write           # lets the workflow save the stats files back into the repo
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the repo's files
+        uses: actions/checkout@v4
+
+      - name: Download traffic stats from GitHub
+        env:
+          TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: python3 scripts/save_traffic.py
+
+      - name: Save the stats files if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats
+          git diff --cached --quiet || git commit -m "Update traffic stats"
+          git push
