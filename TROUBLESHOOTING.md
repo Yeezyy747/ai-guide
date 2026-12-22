@@ -1,0 +1,45 @@
+# Troubleshooting
+
+Start with the general checks, then jump to the chapter you're on.
+
+## General checks (fix most problems)
+
+1. **Is your settings file valid?**
+
+   ```bash
+   python3 -m json.tool ~/.claude/settings.json
+   ```
+
+   An error names the line with the problem. Usually it's a missing comma, an extra comma after the last item, or curly quotes `“ ”` instead of straight quotes `"`.
+
+2. **Did you restart Claude Code?** It reads settings only when it starts. Type `/exit`, then run `claude` again.
+
+3. **Ask Claude Code for a health check:**
+
+   ```bash
+   claude doctor
+   ```
+
+   It lists install problems and settings it couldn't read.
+
+4. **See what Claude Code actually loaded:** inside Claude Code, run `/permissions` (for Chapter 1) or `/hooks` (for Chapter 2).
+
+5. **Still stuck? Go back to your backup:**
+
+   ```bash
+   cp ~/.claude/settings.backup.json ~/.claude/settings.json
+   ```
+
+## By chapter
+
+| Chapter | Problems table |
+|---------|----------------|
+| 0: Getting started | [Common problems](00-getting-started/README.md#common-problems) |
+| 1: Permissions | [Common problems](01-claude-code-permissions/README.md#common-problems) |
+| 2: Reply sound, Claude Code hooks | [Part A problems](02-reply-sound/README.md#part-a-problems) |
+| 2: Reply sound, Chrome extension | [Part B problems](02-reply-sound/README.md#part-b-problems) |
+| Traffic stats | [Test it](ANALYTICS.md#step-3-test-it) |
+
+## Reporting a problem
+
+If none of this helps, [open an issue](../../issues/new/choose) and include what you did, what you expected and what happened instead. Paste error messages as text, and remove anything private (names, emails, keys) first.

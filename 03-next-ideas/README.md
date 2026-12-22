@@ -1,0 +1,96 @@
+# Chapter 3: Next ideas to try
+
+You now know how to edit `settings.json`, write permission rules and add hooks. These small projects reuse those exact skills. Each one has the code ready to copy.
+
+New to any word here? Check the [Glossary](../GLOSSARY.md).
+
+## 1. Different sounds for "done" and "needs you"
+
+Give the two events different sounds so you know, without looking, whether Claude finished or is waiting on you. In your `hooks` section:
+
+```json
+"Stop": [
+  { "matcher": "", "hooks": [ { "type": "command", "command": "afplay /System/Library/Sounds/Glass.aiff" } ] }
+],
+"Notification": [
+  { "matcher": "", "hooks": [ { "type": "command", "command": "afplay /System/Library/Sounds/Sosumi.aiff" } ] }
+]
+```
+
+Run `ls /System/Library/Sounds` to see every sound you can pick.
+
+## 2. A pop-up banner, not just a sound
+
+Useful when your volume is off. This uses `osascript`, a built-in Mac command that can show notifications:
+
+```json
+"Notification": [
+  {
+    "matcher": "",
+    "hooks": [
+      { "type": "command", "command": "osascript -e 'display notification \"Claude Code needs your attention\" with title \"Claude Code\"'" }
+    ]
+  }
+]
+```
+
+The first time, macOS may ask whether Terminal (or Script Editor) may send notifications. Click **Allow**.
+
+## 3. Have your Mac say it out loud
+
+`say` is a built-in Mac command that reads text aloud:
+
+```json
+"Stop": [
+  { "matcher": "", "hooks": [ { "type": "command", "command": "say 'Claude is done'" } ] }
+]
+```
+
+Try it in Terminal first: `say 'Claude is done'`.
+
+## 4. Powerful permissions in one project only
+
+Instead of giving Claude broad access everywhere, give it only inside one folder. In that project, make `.claude/settings.local.json`:
+
+```bash
+mkdir -p .claude
+touch .claude/settings.local.json
+open -e .claude/settings.local.json
+```
+
+Put the permissions from [Chapter 1](../01-claude-code-permissions/) in that file instead of `~/.claude/settings.json`. They now apply only when you run `claude` in that folder, and the file isn't shared if you upload the project to GitHub.
+
+## 5. A personal "never do this" list
+
+Deny rules always win, so a short deny list protects you whatever else you allow:
+
+```json
+"permissions": {
+  "deny": [
+    "Read(./.env)",
+    "Read(./.env.*)",
+    "Read(~/.ssh/**)",
+    "Bash(rm -rf *)",
+    "Bash(git push --force *)"
+  ]
+}
+```
+
+| Rule | Protects you from |
+|------|-------------------|
+| `Read(./.env)`, `Read(./.env.*)` | Claude reading files that usually hold passwords and API keys |
+| `Read(~/.ssh/**)` | Claude reading the keys to your GitHub and servers |
+| `Bash(rm -rf *)` | Permanent folder deletion |
+| `Bash(git push --force *)` | Overwriting work on GitHub that can't easily be recovered |
+
+## 6. Share your setup as a plugin
+
+A Claude Code **plugin** packages hooks (and other things) so other people can install them in one step. The sound hooks from Chapter 2 are a good first plugin. Anthropic's [plugin docs](https://code.claude.com/docs/en/plugins/overview) explain the folder layout, and you can submit a finished plugin to Anthropic's directory from [claude.ai/directory/manage](https://claude.ai/directory/manage).
+
+Keep permission changes out of a plugin. Anthropic's security check looks for plugins that change Claude's permission settings, and people should choose their own permissions anyway.
+
+---
+
+Have an idea that should be in this chapter? See [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+Sources: [Claude Code hooks guide](https://code.claude.com/docs/en/hooks-guide), [permissions docs](https://code.claude.com/docs/en/permissions)

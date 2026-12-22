@@ -95,6 +95,12 @@ def main():
         f.write(f"| Stars | {info['stargazers_count']} |\n")
         f.write(f"| Forks | {info['forks_count']} |\n")
         f.write(f"| Watchers | {info['subscribers_count']} |\n\n")
+        recent = views[-30:]
+        if len(recent) >= 2:
+            labels = ", ".join(f'"{r["date"][5:]}"' for r in recent)
+            f.write("## Views per day (last 30 days)\n\n```mermaid\nxychart-beta\n")
+            f.write(f"    x-axis [{labels}]\n    y-axis \"Views\"\n")
+            f.write(f"    bar [{', '.join(str(r['count']) for r in recent)}]\n```\n\n")
         f.write("Details: views.csv, clones.csv, referrers.csv, popular_pages.csv, repo.csv\n")
     print("Saved stats for", today)
 

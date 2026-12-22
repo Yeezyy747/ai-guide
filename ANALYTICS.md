@@ -23,7 +23,7 @@ Only you (and anyone you give write access) can see the Traffic page.
 
 ## Keeping the history: the automatic daily save
 
-This repo includes a small robot that fixes the 14-day limit. Every day at 12:17 AM US Central, GitHub Actions runs [`scripts/save_traffic.py`](scripts/save_traffic.py), which downloads your traffic numbers and adds them to the files in the `stats/` folder. Over time you get your full history, plus a [`stats/SUMMARY.md`](stats/SUMMARY.md) page with all-time totals.
+This repo includes a small robot that fixes the 14-day limit. Every day at 12:17 AM US Central, GitHub Actions runs [`scripts/save_traffic.py`](scripts/save_traffic.py), which downloads your traffic numbers and adds them to the files in the `stats/` folder. Over time you get your full history, plus a `stats/SUMMARY.md` page with all-time totals and a chart of daily views.
 
 | File in `stats/` | What's in it |
 |------------------|--------------|
@@ -32,7 +32,7 @@ This repo includes a small robot that fixes the 14-day limit. Every day at 12:17
 | `referrers.csv` | Top 10 sites sending visitors, saved each day |
 | `popular_pages.csv` | Top 10 pages, saved each day |
 | `repo.csv` | Stars, forks and watchers per day |
-| `SUMMARY.md` | All-time totals |
+| `SUMMARY.md` | All-time totals and a 30-day views chart |
 
 `.csv` files open in Excel, Numbers or Google Sheets, so you can make charts.
 
