@@ -147,7 +147,7 @@ The extension's files are in [chrome-extension/](chrome-extension/).
 2. Refresh any open claude.ai tabs.
 3. Send a message. About 10 seconds after the reply finishes you'll hear the two-note chime. A permission request plays three buzzy notes and moves the tab into an orange group.
 
-No banner? Turn on **Google Chrome** in System Settings → Notifications. Each sound plays at most once every 30 seconds per tab.
+No banner? Turn on **Google Chrome** in System Settings → Notifications. Each sound plays at most once every 30 seconds, across all tabs.
 
 ### Part B problems
 

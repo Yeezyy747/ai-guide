@@ -78,7 +78,8 @@ chrome.runtime.onMessage.addListener((msg, sender) => {
   }
   clearTimeout(pending.get(id));
   if (msg.state === 'ask') {
-    if (allowed('ask' + id)) play('ask');
+    console.log('[claude-sound] ask', new Date().toLocaleTimeString(), 'tab', id, msg.title);
+    if (allowed('ask')) play('ask');
     highlight(sender.tab, msg.title);
     return;
   }
@@ -86,7 +87,8 @@ chrome.runtime.onMessage.addListener((msg, sender) => {
   if (msg.prev === 'ask' || msg.state === 'busy') closePopup(id);
   // Wait a moment so a short pause mid-reply does not ring.
   if (msg.state === 'idle') pending.set(id, setTimeout(() => {
-    if (!allowed('done' + id)) return;
+    console.log('[claude-sound] done', new Date().toLocaleTimeString(), 'tab', id, msg.title);
+    if (!allowed('done')) return;
     play('done');
     popup(id, 'done', msg.title);
   }, 1500));
