@@ -11,7 +11,9 @@ You give Claude a long task, switch to another tab, and forget to come back. Thi
 - **Part A, Claude Code (Terminal):** a sound when Claude finishes a reply or needs your input. Takes 5 minutes.
 - **Part B, claude.ai in Chrome:** a small Chrome extension that plays a sound when a reply finishes in any claude.ai tab, even one in the background.
 
-You can do just one part. They don't depend on each other.
+- **Part C, Claude Mac app (experimental):** a small watcher app.
+
+The parts don't depend on each other.
 
 ## Before you start
 
@@ -51,9 +53,9 @@ ls /System/Library/Sounds
 
 <!-- SCREENSHOT 2-1: Terminal showing the ls list of sounds. Save as images/2-1-sounds.png -->
 
-### Step A2: Back up and open your settings file
+### Step A2: Add the hooks
 
-Same as Chapter 1. Skip the backup if you already made one.
+Open `~/.claude/settings.json` (your Claude Code settings file). Back it up first:
 
 ```bash
 mkdir -p ~/.claude
@@ -62,34 +64,29 @@ touch ~/.claude/settings.json
 open -e ~/.claude/settings.json
 ```
 
-In TextEdit, turn off **Edit → Substitutions → Smart Quotes**.
-
-### Step A3: Add the hooks
-
-My real hooks setup is in [claude-code-hooks.json](claude-code-hooks.json):
-
-```json
-PASTE_FROM_REAL_FILE
-```
-
-**If your settings file is empty,** paste this whole block:
+In TextEdit, turn off **Edit → Substitutions → Smart Quotes**. These are the hooks ([claude-code-hooks.json](claude-code-hooks.json)):
 
 ```json
 {
   "hooks": {
     "Stop": [
       {
-        "matcher": "",
         "hooks": [
-          { "type": "command", "command": "afplay /System/Library/Sounds/Glass.aiff" }
+          {
+            "type": "command",
+            "command": "afplay /System/Library/Sounds/Glass.aiff; osascript -e 'display notification \"Finished. Waiting for your reply\" with title \"Claude Code\"'"
+          }
         ]
       }
     ],
     "Notification": [
       {
-        "matcher": "",
+        "matcher": "permission_prompt",
         "hooks": [
-          { "type": "command", "command": "afplay /System/Library/Sounds/Glass.aiff" }
+          {
+            "type": "command",
+            "command": "afplay /System/Library/Sounds/Sosumi.aiff; osascript -e 'display notification \"Needs your permission\" with title \"Claude Code\"'"
+          }
         ]
       }
     ]
@@ -97,58 +94,19 @@ PASTE_FROM_REAL_FILE
 }
 ```
 
-**If you did Chapter 1 and already have a `permissions` section,** put `hooks` next to it, separated by a comma. The whole file then looks like this:
+If the file is empty, paste the whole block. If it already has settings, add only the `"hooks"` part inside the outer `{ }`, separated by a comma.
 
-```json
-{
-  "permissions": {
-    "allow": ["mcp__computer-use__*"],
-    "deny": ["Read(~/.ssh/**)"]
-  },
-  "hooks": {
-    "Stop": [
-      { "matcher": "", "hooks": [ { "type": "command", "command": "afplay /System/Library/Sounds/Glass.aiff" } ] }
-    ],
-    "Notification": [
-      { "matcher": "", "hooks": [ { "type": "command", "command": "afplay /System/Library/Sounds/Glass.aiff" } ] }
-    ]
-  }
-}
-```
+`Stop` plays **Glass** when a reply finishes. `Notification` with `permission_prompt` plays **Sosumi** when Claude needs your approval. Each also shows a Mac banner.
 
-### What every line means
-
-| Line | Plain English |
-|------|---------------|
-| `"hooks": {` | Opens the section where all your hooks live. There's only ever one `hooks` section. |
-| `"Stop": [` | Hooks to run when Claude finishes replying. The name is case-sensitive: `Stop`, not `stop`. |
-| `"matcher": ""` | Which situations this hook applies to. Empty means "all of them". |
-| `"hooks": [ ... ]` | The list of commands to run for this event (here, just one). |
-| `"type": "command"` | This hook runs a Terminal command. |
-| `"command": "afplay /System/Library/Sounds/Glass.aiff"` | The command itself: play the Glass sound. |
-| `"Notification": [` | Same again, for when Claude needs you. You can give it a different sound so you can tell the two apart. |
-
-Save with `Cmd + S`, then check for typos:
+Check for typos (no error means it's fine):
 
 ```bash
 python3 -m json.tool ~/.claude/settings.json
 ```
 
-### Step A4: Check it worked
+### Step A3: Check it worked
 
-1. Start Claude Code: `claude`
-2. Type `/hooks` and press `Return`. You should see your `Stop` and `Notification` hooks listed.
-3. Ask Claude anything, like `What's 2 + 2?`, and switch to another window. You'll hear the chime when it answers.
-
-<!-- SCREENSHOT 2-2: The /hooks screen listing Stop and Notification. Save as images/2-2-hooks.png -->
-
-### Part A problems
-
-| What you see | Why | Fix |
-|--------------|-----|-----|
-| No sound, but Step A1 worked | Claude Code wasn't restarted, or `hooks` is inside another section | `/exit`, run `claude` again; make sure `"hooks"` sits directly inside the outer `{ }` |
-| `/hooks` shows nothing | Typo in the event name or invalid JSON | Check spelling (`Stop`, `Notification`) and run the `json.tool` check |
-| Sound plays twice | You added the hook in two settings files | Remove it from `<project>/.claude/settings.json` or `settings.local.json` |
+Restart Claude Code, then ask it anything. You should hear Glass and see a banner. No banner? Turn on **Script Editor** in System Settings → Notifications.
 
 ---
 
@@ -158,12 +116,13 @@ The extension's files are in [chrome-extension/](chrome-extension/).
 
 ### What each file does
 
-<!-- AA: one row per real file once chrome-extension/ is filled in -->
-
 | File | What it does |
 |------|--------------|
-| `manifest.json` | The extension's ID card: its name, version, that it runs on claude.ai, and what it's allowed to do. |
-| PASTE_FROM_REAL_FILE | |
+| `manifest.json` | The extension's ID card: name, version and what it's allowed to do. |
+| `content.js` | Runs inside claude.ai tabs and works out whether Claude is replying, asking permission or idle. |
+| `background.js` | Decides when to alert, shows the Mac banner and marks the tab orange. |
+| `offscreen.html`, `offscreen.js` | Play the sounds. |
+| `icon.png` | The picture on the banner. |
 
 ### Step B1: Download the files
 
@@ -184,17 +143,34 @@ The extension's files are in [chrome-extension/](chrome-extension/).
 
 ### Step B3: Check it worked
 
-1. Open [claude.ai](https://claude.ai) and send a message.
-2. Click anywhere on the page once (Chrome often blocks sound on a page you haven't interacted with yet).
-3. Switch to another tab while Claude replies. You'll hear the sound when it finishes.
+1. Click the extension's icon. You should hear two different sounds and see a test banner.
+2. Refresh any open claude.ai tabs.
+3. Send a message. About 10 seconds after the reply finishes you'll hear the two-note chime. A permission request plays three buzzy notes and moves the tab into an orange group.
+
+No banner? Turn on **Google Chrome** in System Settings → Notifications. Each sound plays at most once every 30 seconds per tab.
 
 ### Part B problems
 
 | What you see | Why | Fix |
 |--------------|-----|-----|
 | "Manifest file is missing or unreadable" | You picked the wrong folder | Pick the folder that has `manifest.json` directly inside it |
-| No sound | Chrome blocked audio before you interacted with the page, or the tab is muted | Click the page once; right-click the tab and choose **Unmute site** |
+| No sound | Volume is low, or the tab was open before you installed | Turn up the volume and refresh the tab |
 | Stopped working after claude.ai changed | The extension looks for parts of the page that may have moved | Check this repo for an update |
+
+---
+
+## Part C: The Claude Mac app (experimental)
+
+A small app watches the Claude window and plays Glass when a reply finishes, or Sosumi for a permission request. It only reads the window.
+
+> **Caution:** it needs **Accessibility** access, which lets an app read and control other apps. Read [main.swift](mac-app-watcher/main.swift) first if you're unsure.
+
+1. Install Apple's developer tools (needed to build the app): `xcode-select --install`
+2. Download the ZIP as in Step B1, then run: `bash ~/Downloads/ai-guide-main/02-reply-sound/mac-app-watcher/build.sh`
+3. Open **Claude Watcher** from the Applications folder in your home folder.
+4. In System Settings → Privacy & Security → Accessibility, turn it on.
+
+Limits: it only watches the chat on screen, doesn't start after a restart, and may need updating when the Claude app changes. Finding a running reply has been tested; the finished and permission alerts have not.
 
 ---
 
@@ -202,5 +178,6 @@ The extension's files are in [chrome-extension/](chrome-extension/).
 
 - **Part A:** remove the `"hooks"` section from `~/.claude/settings.json` (or restore your backup with `cp ~/.claude/settings.backup.json ~/.claude/settings.json`), then restart Claude Code.
 - **Part B:** on `chrome://extensions`, click **Remove** on the extension.
+- **Part C:** quit `watcher` in Activity Monitor, delete "Claude Watcher" from the Applications folder in your home folder, and remove it from the Accessibility list.
 
 Source: [Claude Code hooks guide](https://code.claude.com/docs/en/hooks-guide)

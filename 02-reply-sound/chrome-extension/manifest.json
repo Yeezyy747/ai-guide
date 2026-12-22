@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Claude reply sound",
+  "version": "2.0",
+  "description": "Sounds and tab highlights when Claude on claude.ai finishes or needs you.",
+  "permissions": ["offscreen", "scripting", "tabGroups", "notifications", "storage"],
+  "host_permissions": ["https://claude.ai/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Click to test both sounds" },
+  "content_scripts": [
+    { "matches": ["https://claude.ai/*"], "js": ["content.js"], "run_at": "document_idle" }
+  ]
+}

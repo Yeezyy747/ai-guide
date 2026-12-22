@@ -14,6 +14,7 @@ A hands-on, growing guide to getting more out of AI tools, starting with Claude 
 | 1 | [Expanding Claude Code's permissions](01-claude-code-permissions/) | Let Claude type, click and run tools without asking every time, with hard limits you choose | 15 min |
 | 2 | [A sound when Claude finishes](02-reply-sound/) | A chime when Claude Code or claude.ai finishes a reply or needs you | 15 min |
 | 3 | [Next ideas to try](03-next-ideas/) | Banners, spoken alerts, per-project permissions, a "never do this" list | 5 min each |
+| 4 | [Build-and-test agent loop](04-agent-loop/) | Claude splits a task among helpers, then tests and fixes the result | 5 min |
 
 **Help pages:** [Safety](SAFETY.md) · [Glossary](GLOSSARY.md) · [FAQ](FAQ.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
