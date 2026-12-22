@@ -106,4 +106,14 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import urllib.error
+    try:
+        main()
+    except urllib.error.HTTPError as e:
+        hints = {
+            401: "The token is wrong or expired. Make a new one and update the TRAFFIC_TOKEN secret.",
+            403: "The token can see the repo but lacks 'Administration: Read-only'. Edit the token's permissions.",
+            404: "The token can't see this repo. Edit the token: Repository access > Only select repositories > add this repo.",
+        }
+        print(f"::error::GitHub said {e.code} for {e.url}. {hints.get(e.code, 'See ANALYTICS.md.')}")
+        raise SystemExit(1)

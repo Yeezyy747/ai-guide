@@ -71,7 +71,10 @@ The robot needs permission to read your traffic numbers. You give it that with a
 
 1. Click the repo's **Actions** tab → **Save traffic stats** (left side) → **Run workflow** → **Run workflow**.
 2. After about a minute, a green tick means it worked, and a `stats/` folder appears in the repo.
-3. A red cross means something's wrong: click it to see the message. The usual cause is a token without **Administration: Read-only**, or a secret not named exactly `TRAFFIC_TOKEN`.
+3. A red cross means something's wrong. Click it, then click the failed step to see the message:
+   - **404:** the token can't see this repo. Edit the token (Developer settings → Fine-grained tokens → click its name → **Edit**), set **Repository access** to **Only select repositories**, add `ai-guide`, and click **Update**.
+   - **403:** the token is missing **Administration: Read-only**. Edit it the same way and set that permission.
+   - **401:** the token is wrong or expired. Make a new one and paste it into the secret again.
 
 From then on it runs by itself every night.
 
