@@ -44,6 +44,10 @@ The robot needs permission to read your traffic numbers. You give it that with a
 
 ### Step 1: Create the token
 
+**Shortcut:** [this link](https://github.com/settings/personal-access-tokens/new?name=ai-guide-traffic-stats&description=Lets+the+ai-guide+stats+workflow+read+traffic+numbers&target_name=Yeezyy747&expires_in=366&administration=read) opens GitHub's token form with the name, a 1-year expiry and **Administration: Read-only** already filled in. You only need to set **Repository access** to **Only select repositories → ai-guide**, check nothing else is turned on, and click **Generate token**. (If you copied this repo, the link is set up for the original author's account; use the manual steps below.)
+
+**Manual steps:**
+
 1. On GitHub, click your profile photo (top right) → **Settings**.
 2. In the left menu, scroll to the bottom and click **Developer settings**.
 3. Click **Personal access tokens → Fine-grained tokens → Generate new token**.
@@ -58,10 +62,10 @@ The robot needs permission to read your traffic numbers. You give it that with a
 
 ### Step 2: Save it in the repo's Secrets
 
-1. Open the `ai-guide` repo → **Settings** (tab at the top) → **Secrets and variables → Actions**.
-2. Click **New repository secret**.
-3. **Name:** `TRAFFIC_TOKEN` (exactly like that). **Secret:** paste the token.
-4. Click **Add secret**.
+1. Open the `ai-guide` repo → **Settings** (tab at the top) → **Secrets and variables → Actions**, and click **New repository secret**. (For the original repo, [this link](https://github.com/Yeezyy747/ai-guide/settings/secrets/actions/new) goes straight there.)
+2. Fill in the form:
+   - **Name:** `TRAFFIC_TOKEN` (exactly like that). **Secret:** paste the token.
+3. Click **Add secret**.
 
 ### Step 3: Test it
 
