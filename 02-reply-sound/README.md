@@ -183,7 +183,7 @@ A small app watches the Claude window and plays Glass when a reply finishes, or 
 3. Open **Claude Watcher** from the Applications folder in your home folder.
 4. In System Settings → Privacy & Security → Accessibility, turn it on.
 
-Limits: it only watches the chat on screen, doesn't start after a restart, and may need updating when the Claude app changes. Finding a running reply has been tested; the finished and permission alerts have not.
+Limits: it only watches the chat on screen, doesn't start after a restart, and may need updating when the Claude app changes. It hasn't been fully tested yet; see [TESTING.md](../TESTING.md).
 
 ---
 

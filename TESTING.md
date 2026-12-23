@@ -30,11 +30,10 @@ cd tests && npm install && npm test
 
 - Chapter 2 Part A: the hooks play a sound when Claude Code finishes a reply.
 - Chapter 2 Part B: the extension chimes when a reply finishes on claude.ai.
-- Chapter 2 Part C: the Mac app watcher notices a reply that's still being written.
 
 ## Not tested yet
 
-- **Chapter 2 Part C:** the Mac app watcher's "finished" and "needs permission" alerts.
+- **Chapter 2 Part C:** the Mac app watcher as a whole, until I've re-checked it by hand.
 - **Permission-prompt sounds in Parts A and B:** only checked by the automated tests above, not yet by hand.
 - **Loading the extension in a real Chrome by a robot:** the automated tests use a fake page, not Chrome itself, and not the real claude.ai (which changes its page design from time to time).
 - **Sounds and banners:** robots can't hear, so the macOS sounds (`afplay`, `osascript`) and Chrome's sounds are only tested by hand.
