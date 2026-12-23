@@ -13,13 +13,19 @@ Claude Code needs a paid Claude plan (Pro or higher). The free plan doesn't incl
 It's a trade-off. Fewer prompts means less babysitting, but Claude can then act without asking. [SAFETY.md](SAFETY.md) explains the risks and how to keep a few hard limits with deny rules.
 
 **Can I break my computer by editing settings.json?**
-A typo in `settings.json` makes Claude Code ignore or complain about the file; it doesn't harm your Mac. Every chapter starts with a backup step and ends with undo steps.
+A typo in `settings.json` makes Claude Code ignore or complain about the file; it doesn't harm your Mac. Chapters 1 and 2 start with a backup step and end with undo steps.
 
 **Will my settings be overwritten when Claude Code updates?**
 No. Updates don't touch `~/.claude/settings.json`.
 
 **Do the hooks work in the Claude desktop app or on claude.ai?**
 The hooks in Chapter 2 run in Claude Code. For claude.ai in Chrome, use the extension in Chapter 2, Part B. For the desktop app's chat, see the experimental watcher in Part C.
+
+**Has all of this been tested?**
+Most of it, but not everything. [TESTING.md](TESTING.md) lists what robots check on every change, what I tested by hand, and what hasn't been tested yet.
+
+**Does the Chrome extension send my chats anywhere?**
+No. It has no network code at all. It reads the claude.ai page to tell when Claude is replying, and that's it. See [SAFETY.md](SAFETY.md).
 
 **Is this an official Anthropic project?**
 No. It's a personal guide. It links to Anthropic's official docs wherever it can.

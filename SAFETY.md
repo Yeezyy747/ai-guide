@@ -20,8 +20,13 @@ Chapter 1 removes some of the "Can I do this?" prompts Claude Code shows you. Th
 6. **Watch the first runs.** Stay at the keyboard the first few times you use new permissions.
 7. **Undo is one edit away.** Delete the rule from settings.json and restart Claude Code.
 
+## Add-ons that can see your screen
+
+- **The Chrome extension (Chapter 2, Part B)** reads the claude.ai page to tell when Claude is replying. It only runs on claude.ai, keeps nothing, and sends nothing anywhere: there's no network code in it. You can read all of it in [chrome-extension/](02-reply-sound/chrome-extension/).
+- **The Mac app watcher (Chapter 2, Part C)** needs Accessibility access, which lets an app read and control other apps. It switches on the Claude app's accessibility mode so it can read the window, and never clicks or types. Only turn it on if you're comfortable with that, and read [main.swift](02-reply-sound/mac-app-watcher/main.swift) first.
+
 ## Never commit secrets
 
-Before you share your own settings, remove API keys, tokens, passwords, email addresses and your username. Every file in this repo was cleaned this way.
+Before you share your own settings, remove API keys, tokens, passwords and anything else private, like your username or home folder path. The config and code files in this repo contain no keys, tokens or passwords, and an automated check scans for them on every change (see [TESTING.md](TESTING.md)).
 
 Source: [Claude Code permissions docs](https://code.claude.com/docs/en/permissions).

@@ -34,6 +34,8 @@ Every technical word used in this guide, in plain English. If a word confuses yo
 - **MCP (Model Context Protocol):** a standard way to plug extra tools into an AI. **An MCP server** is the add-on; **an MCP tool** is one action it offers (for example "click" or "type"). Tool names look like `mcp__<server>__<tool>`.
 - **Hook:** a command Claude Code runs automatically at a certain moment.
 - **Event:** the moment that triggers a hook. `Stop` means "Claude finished replying"; `Notification` means "Claude needs you".
+- **Skill:** a saved set of instructions Claude Code can reuse, kept in a `SKILL.md` file (Chapter 4).
+- **Subagent (helper):** a separate copy of Claude that Claude Code starts to handle one part of a bigger task.
 - **Slash command:** a command you type inside Claude Code that starts with `/`, like `/permissions` or `/hooks`.
 - **Prompt injection:** hidden instructions in a web page, file or email that try to trick an AI into doing something you didn't ask. It's the main reason to be careful with broad permissions.
 
@@ -50,7 +52,20 @@ Every technical word used in this guide, in plain English. If a word confuses yo
 - **manifest.json:** the extension's ID card. It tells Chrome the extension's name, version, which websites it works on and what it's allowed to do.
 - **Content script:** a JavaScript file the extension runs inside a web page (here, claude.ai) so it can watch what happens on the page.
 - **Service worker / background script:** a JavaScript file that runs in the background, separate from any page.
+- **Manifest V3:** the current format for Chrome extensions. Older formats no longer load in Chrome.
+- **Offscreen document:** a hidden page an extension uses for things a service worker can't do, like playing sound.
+- **Tab group:** Chrome's coloured bundle of tabs. The extension in Chapter 2 moves a tab into an orange group when Claude needs you.
 - **JavaScript:** the programming language websites and Chrome extensions are written in.
+
+## Your Mac's privacy settings
+
+- **Accessibility access:** a permission in System Settings → Privacy & Security that lets an app read and control other apps' windows. The Mac app watcher in Chapter 2 needs it.
+- **Notifications:** the banners in the top-right of your screen. Each app needs its own switch in System Settings → Notifications.
+
+## Testing
+
+- **Automated test:** a small program that checks other code still works, so mistakes are caught before you see them. See [TESTING.md](TESTING.md).
+- **Node.js and npm:** Node.js runs JavaScript outside the browser; npm comes with it and installs the tools the tests need.
 
 ## GitHub
 

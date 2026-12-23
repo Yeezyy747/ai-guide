@@ -42,4 +42,4 @@ Start with the general checks, then jump to the chapter you're on.
 
 ## Reporting a problem
 
-If none of this helps, [open an issue](../../issues/new/choose) and include what you did, what you expected and what happened instead. Paste error messages as text, and remove anything private (names, emails, keys) first.
+If none of this helps, [open an issue](https://github.com/Yeezyy747/ai-guide/issues/new/choose) and include what you did, what you expected and what happened instead. Paste error messages as text, and remove anything private (names, emails, keys) first.

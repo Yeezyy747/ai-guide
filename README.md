@@ -1,8 +1,10 @@
 # AI Guide by AA
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Platform: macOS](https://img.shields.io/badge/platform-macOS-lightgrey) ![Level: beginner](https://img.shields.io/badge/level-beginner-brightgreen)
+[![Checks](https://github.com/Yeezyy747/ai-guide/actions/workflows/checks.yml/badge.svg)](TESTING.md) ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Platform: macOS](https://img.shields.io/badge/platform-macOS-lightgrey) ![Level: beginner](https://img.shields.io/badge/level-beginner-brightgreen)
 
-A hands-on, growing guide to getting more out of AI tools, starting with Claude Code. Every chapter uses a setup I actually run, with the real config files, step-by-step instructions and screenshots, so you can copy it in a few minutes, even if you've never used Terminal.
+A hands-on, growing guide to getting more out of AI tools, starting with Claude Code. It's built from setups I actually run, with the real config files and step-by-step instructions, so you can copy them in a few minutes, even if you've never used Terminal.
+
+Chapters 0 to 2 are full walkthroughs. Chapters 3 to 5 are shorter extras. [TESTING.md](TESTING.md) lists exactly what has and hasn't been tested.
 
 > **Read [SAFETY.md](SAFETY.md) first.** Chapter 1 gives an AI more power on your computer. That's useful, and it also means the AI can act without asking you. The guide shows you how to keep that under control.
 
@@ -17,14 +19,14 @@ A hands-on, growing guide to getting more out of AI tools, starting with Claude 
 | 4 | [Build-and-test agent loop](04-agent-loop/) | Claude splits a task among helpers, then tests and fixes the result | 5 min |
 | 5 | [Claude in Chrome across tabs](05-chrome-tabs/) | Share several tabs with Claude at once | 2 min |
 
-**Help pages:** [Safety](SAFETY.md) · [Glossary](GLOSSARY.md) · [FAQ](FAQ.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+**Help pages:** [Safety](SAFETY.md) · [What's tested](TESTING.md) · [Glossary](GLOSSARY.md) · [FAQ](FAQ.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 ## How to use this guide
 
 1. Read [SAFETY.md](SAFETY.md) (2 minutes).
 2. New to Terminal? Do [Chapter 0](00-getting-started/) first. Otherwise pick any chapter.
 3. Each chapter starts with what you'll build and what you need, then walks you through numbered steps. Copy the commands from the grey boxes exactly.
-4. Every chapter ends with a "Check it worked" step, a table of common problems and how to undo everything.
+4. Chapters 0 to 2 end with a "Check it worked" step, a table of common problems and how to undo everything.
 5. Stuck on a word? It's in the [Glossary](GLOSSARY.md). Stuck on an error? See [Troubleshooting](TROUBLESHOOTING.md).
 
 ## Five words to know before you start
@@ -41,20 +43,26 @@ The full list is in the [Glossary](GLOSSARY.md).
 
 - A Mac running macOS 13 or newer (the sound commands are Mac-only)
 - A paid Claude plan (Pro or higher) for Claude Code
-- Google Chrome, for Chapter 2's extension
+- Google Chrome, for Chapter 2's extension and Chapter 5
+- Apple's free developer tools, only for Chapter 2's Mac app watcher (Chapter 2 shows how to install them)
 
 ## Repo layout
 
 ```
 ai-guide/
-├── 00-getting-started/        Terminal basics and installing Claude Code
-├── 01-claude-code-permissions/ Chapter 1 guide and my settings file
-├── 02-reply-sound/            Chapter 2 guide, hooks file and Chrome extension
-├── 03-next-ideas/             More projects using the same skills
-├── GLOSSARY.md  FAQ.md  TROUBLESHOOTING.md  SAFETY.md
-├── ANALYTICS.md               How this repo tracks its own views
-├── scripts/  stats/           The traffic-stats robot and its saved numbers
-└── .github/                   Issue templates and the daily stats workflow
+├── 00-getting-started/          Terminal basics and installing Claude Code
+├── 01-claude-code-permissions/  Chapter 1 guide
+├── 02-reply-sound/              Chapter 2 guide, plus:
+│   ├── claude-code-hooks.json     the sound hooks for Claude Code
+│   ├── chrome-extension/          the Chrome extension for claude.ai
+│   └── mac-app-watcher/           the experimental Mac app watcher
+├── 03-next-ideas/               More projects using the same skills
+├── 04-agent-loop/               A reusable "build and test" skill for Claude Code
+├── 05-chrome-tabs/              Sharing several tabs with Claude in Chrome
+├── SAFETY.md  TESTING.md  GLOSSARY.md  FAQ.md  TROUBLESHOOTING.md
+├── tests/  scripts/             Automated checks (see TESTING.md)
+├── stats/  ANALYTICS.md         The repo's saved view counts and how they're collected
+└── .github/                     Issue forms and the robots that run the checks and save stats
 ```
 
 ## For the author: tracking views

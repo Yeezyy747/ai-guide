@@ -158,7 +158,7 @@ python3 -m json.tool ~/.claude/settings.json
 
 ## Step 6: Restart Claude Code and confirm
 
-Claude Code only reads the settings file when it starts. Start it again:
+Claude Code usually notices changes to the settings file by itself, but restarting it makes sure. Type `/exit` if it's open, then start it again:
 
 ```bash
 claude

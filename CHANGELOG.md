@@ -2,7 +2,15 @@
 
 Notable changes to this guide, newest first.
 
-## Unreleased
+## 1.0.0 (2026-12-23)
+
+First public release.
+
+- Chapters 0 to 5, plus safety, glossary, FAQ and troubleshooting pages
+- Automated checks on every change, and [TESTING.md](TESTING.md) listing what's tested
+- Chrome extension: toolbar icon added (version 2.1)
+
+## Before 1.0.0
 
 - Chapter 0: Terminal basics and installing Claude Code
 - Chapter 1: Expanding Claude Code's permissions, step by step

@@ -4,8 +4,8 @@ Thanks for helping make this guide better. Beginners read it, so clear beats cle
 
 ## Ways to help
 
-- **Found a mistake or a step that didn't work?** [Open a bug report](../../issues/new?template=bug_report.md).
-- **Have an idea for a chapter or a fix?** [Suggest an idea](../../issues/new?template=idea.md).
+- **Found a mistake or a step that didn't work?** [Open a bug report](https://github.com/Yeezyy747/ai-guide/issues/new?template=bug_report.md).
+- **Have an idea for a chapter or a fix?** [Suggest an idea](https://github.com/Yeezyy747/ai-guide/issues/new?template=idea.md).
 - **Want to fix it yourself?** Open a pull request (a proposed change). GitHub's [guide to pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) walks you through it.
 
 ## Writing style for this guide

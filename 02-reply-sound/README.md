@@ -13,7 +13,17 @@ You give Claude a long task, switch to another tab, and forget to come back. Thi
 
 - **Part C, Claude Mac app (experimental):** a small watcher app.
 
-The parts don't depend on each other.
+The parts don't depend on each other. [TESTING.md](../TESTING.md) lists what has been tested for each part.
+
+### How it fits together
+
+```mermaid
+flowchart LR
+  A[Claude Code finishes or needs you] -->|Stop or Notification hook| B[afplay plays a sound<br>and a banner appears]
+  C[Reply finishes on claude.ai] -->|content.js notices| D[background.js]
+  D -->|offscreen page| E[Chime plays]
+  D --> F[Banner, and an orange tab<br>if Claude needs permission]
+```
 
 ## Before you start
 
@@ -98,6 +108,8 @@ If the file is empty, paste the whole block. If it already has settings, add onl
 
 `Stop` plays **Glass** when a reply finishes. `Notification` with `permission_prompt` plays **Sosumi** when Claude needs your approval. Each also shows a Mac banner. The `case ... esac` part at the start keeps background runs (`claude -p`) silent, so scripts that call Claude many times don't chime over and over.
 
+Claude Code runs each hook command in `sh`, the Mac's basic command runner, so the command line works exactly as if you typed it in Terminal.
+
 Check for typos (no error means it's fine):
 
 ```bash
@@ -106,7 +118,7 @@ python3 -m json.tool ~/.claude/settings.json
 
 ### Step A3: Check it worked
 
-Restart Claude Code, then ask it anything. You should hear Glass and see a banner. No banner? Turn on **Script Editor** in System Settings → Notifications.
+Ask Claude Code anything. You should hear Glass and see a banner. Claude Code usually notices changes to the settings file by itself; if you hear nothing, type `/exit` and start `claude` again. Typing `/hooks` shows the hooks it loaded. No banner? Turn on **Script Editor** in System Settings → Notifications.
 
 ---
 
@@ -156,12 +168,13 @@ No banner? Turn on **Google Chrome** in System Settings → Notifications. Each 
 | "Manifest file is missing or unreadable" | You picked the wrong folder | Pick the folder that has `manifest.json` directly inside it |
 | No sound | Volume is low, or the tab was open before you installed | Turn up the volume and refresh the tab |
 | Stopped working after claude.ai changed | The extension looks for parts of the page that may have moved | Check this repo for an update |
+| Red **Errors** button on the extension's card | Something went wrong inside the extension | Click **Errors**, copy the message into a [bug report](https://github.com/Yeezyy747/ai-guide/issues/new?template=bug_report.md), then click **Reload** (the circular arrow) |
 
 ---
 
 ## Part C: The Claude Mac app (experimental)
 
-A small app watches the Claude window and plays Glass when a reply finishes, or Sosumi for a permission request. It only reads the window.
+A small app watches the Claude window and plays Glass when a reply finishes, or Sosumi for a permission request. It switches on the Claude app's accessibility mode so it can read the window, and never clicks or types.
 
 > **Caution:** it needs **Accessibility** access, which lets an app read and control other apps. Read [main.swift](mac-app-watcher/main.swift) first if you're unsure.
 
