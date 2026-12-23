@@ -1,0 +1,78 @@
+"""Repo health check, run on every change by .github/workflows/checks.yml.
+
+Checks that:
+- every .json file is valid JSON
+- the Chrome extension's manifest is Manifest V3 and every file it uses exists
+- every relative link in the Markdown files points to a file that exists
+- no leftover placeholders are in the guide
+- no API keys, tokens or private keys are in any file
+
+Run: python3 scripts/check_repo.py
+"""
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SKIP = {".git", "node_modules"}
+errors = []
+
+
+def files(pattern):
+    return [p for p in ROOT.rglob(pattern) if not SKIP & set(p.parts)]
+
+
+# 1. JSON files
+for p in files("*.json"):
+    try:
+        json.loads(p.read_text())
+    except ValueError as e:
+        errors.append(f"{p.relative_to(ROOT)}: invalid JSON ({e})")
+
+# 2. Extension manifest
+ext = ROOT / "02-reply-sound" / "chrome-extension"
+m = json.loads((ext / "manifest.json").read_text())
+if m.get("manifest_version") != 3:
+    errors.append("manifest.json: manifest_version must be 3")
+used = [m["background"]["service_worker"]]
+used += [f for cs in m.get("content_scripts", []) for f in cs.get("js", [])]
+used += list(m.get("icons", {}).values())
+for js in ext.glob("*.js"):
+    used += re.findall(r"['\"]([\w-]+\.(?:html|png|js))['\"]", js.read_text())
+for f in sorted(set(used)):
+    if not (ext / f).exists():
+        errors.append(f"chrome-extension: {f} is used but missing")
+
+# 3. Relative links in Markdown
+LINK = re.compile(r"\]\(([^)\s]+)\)")
+for md in files("*.md"):
+    for target in LINK.findall(md.read_text()):
+        if re.match(r"^(https?:|mailto:|#)", target) or target.startswith("../../issues"):
+            continue
+        path = (md.parent / target.split("#")[0]).resolve()
+        if not path.exists():
+            errors.append(f"{md.relative_to(ROOT)}: broken link to {target}")
+
+# 4. Leftover placeholders
+for md in files("*.md"):
+    if "PASTE_FROM_REAL_FILE" in md.read_text():
+        errors.append(f"{md.relative_to(ROOT)}: placeholder left in")
+
+# 5. Secrets
+SECRET = re.compile(
+    r"ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-ant-[A-Za-z0-9_-]{10,}"
+    r"|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|xox[baprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{30,}"
+)
+for p in files("*"):
+    if p.is_file() and p.suffix not in {".png", ".jpg", ".ico"}:
+        try:
+            if SECRET.search(p.read_text(errors="ignore")):
+                errors.append(f"{p.relative_to(ROOT)}: looks like it contains a key or token")
+        except OSError:
+            pass
+
+for e in errors:
+    print("FAIL", e)
+print(f"{len(errors)} problem(s) found" if errors else "All checks passed")
+sys.exit(1 if errors else 0)

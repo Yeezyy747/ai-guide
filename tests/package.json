@@ -1,0 +1,8 @@
+{
+  "name": "ai-guide-tests",
+  "private": true,
+  "description": "Automated checks for the ai-guide repo's Chrome extension.",
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "devDependencies": { "jsdom": "26.1.0" }
+}

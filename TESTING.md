@@ -1,0 +1,44 @@
+# What's tested
+
+I want you to know exactly what has been checked before you copy anything. Here's the honest list.
+
+## Checked automatically on every change
+
+GitHub Actions (GitHub's built-in robot) runs these each time the repo changes. The green tick or red cross next to the latest commit on the repo's main page shows the result.
+
+| Check | What it proves | File |
+|-------|----------------|------|
+| JSON check | Every settings and manifest file is valid JSON, so copying it won't break your settings | [scripts/check_repo.py](scripts/check_repo.py) |
+| Extension files | The extension is Manifest V3 (Chrome's current extension format) and every file it uses is there | [scripts/check_repo.py](scripts/check_repo.py) |
+| Links | Every link between pages in this guide goes somewhere real | [scripts/check_repo.py](scripts/check_repo.py) |
+| Secrets scan | No API keys, tokens or private keys are in any file | [scripts/check_repo.py](scripts/check_repo.py) |
+| Syntax | The JavaScript and the Mac app's build script have no typos that would stop them running | [checks.yml](.github/workflows/checks.yml) |
+| Hooks quiet mode | The `case ... esac` guard in [claude-code-hooks.json](02-reply-sound/claude-code-hooks.json) stays silent for `claude -p` and `claude --print`, and plays otherwise, in both `sh` and `bash` | [tests/test_hooks.py](tests/test_hooks.py) |
+| Extension page watcher | On fake claude.ai pages, `content.js` spots a reply starting, finishing (after 8 quiet seconds) and a permission prompt, marks the tab, and ignores look-alike buttons | [tests/content.test.mjs](tests/content.test.mjs) |
+
+To run them yourself:
+
+```bash
+python3 scripts/check_repo.py
+python3 tests/test_hooks.py
+cd tests && npm install && npm test
+```
+
+(`npm` comes with [Node.js](https://nodejs.org), a tool for running JavaScript outside the browser.)
+
+## Tested by hand on my Mac
+
+- Chapter 2 Part A: the hooks play a sound when Claude Code finishes a reply.
+- Chapter 2 Part B: the extension chimes when a reply finishes on claude.ai.
+- Chapter 2 Part C: the Mac app watcher notices a reply that's still being written.
+
+## Not tested yet
+
+- **Chapter 2 Part C:** the Mac app watcher's "finished" and "needs permission" alerts.
+- **Permission-prompt sounds in Parts A and B:** only checked by the automated tests above, not yet by hand.
+- **Loading the extension in a real Chrome by a robot:** the automated tests use a fake page, not Chrome itself, and not the real claude.ai (which changes its page design from time to time).
+- **Sounds and banners:** robots can't hear, so the macOS sounds (`afplay`, `osascript`) and Chrome's sounds are only tested by hand.
+- **Building the Mac app:** `swiftc` (Apple's Swift compiler) only runs on a Mac, so the build is only syntax-checked here.
+- **Windows and Linux:** everything here is written for macOS.
+
+Found something that doesn't work? [Open a bug report](https://github.com/Yeezyy747/ai-guide/issues/new?template=bug_report.md).

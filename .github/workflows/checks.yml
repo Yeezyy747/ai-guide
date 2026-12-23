@@ -1,0 +1,41 @@
+# Runs the repo's automated checks on every change. See TESTING.md.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the repo's files
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check JSON, links, the extension's files and look for secrets
+        run: python3 scripts/check_repo.py
+
+      - name: Check the JavaScript and shell scripts for syntax errors
+        run: |
+          for f in 02-reply-sound/chrome-extension/*.js; do node --check "$f"; done
+          bash -n 02-reply-sound/mac-app-watcher/build.sh
+          if command -v shellcheck >/dev/null; then shellcheck 02-reply-sound/mac-app-watcher/build.sh; fi
+
+      - name: Test the Claude Code hooks file and its quiet-mode guard
+        run: python3 tests/test_hooks.py
+
+      - name: Test the extension's page watcher on fake claude.ai pages
+        working-directory: tests
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
