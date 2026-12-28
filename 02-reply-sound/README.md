@@ -65,6 +65,8 @@ ls /System/Library/Sounds
 
 ### Step A2: Add the hooks
 
+**Shortcut:** the [one-command installer](../README.md#try-it-in-1-minute) does this step for you. To edit the file yourself, keep reading.
+
 Open `~/.claude/settings.json` (your Claude Code settings file). Back it up first:
 
 ```bash

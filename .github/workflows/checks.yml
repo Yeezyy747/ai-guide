@@ -34,6 +34,9 @@ jobs:
       - name: Test the Claude Code hooks file and its quiet-mode guard
         run: python3 tests/test_hooks.py
 
+      - name: Test the one-command sound installer
+        run: python3 tests/test_install.py
+
       - name: Test the extension's page watcher on fake claude.ai pages
         working-directory: tests
         run: |

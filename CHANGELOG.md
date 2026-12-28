@@ -2,6 +2,11 @@
 
 Notable changes to this guide, newest first.
 
+## 1.1.0 (2026-12-28)
+
+- One-command installer (and uninstaller) for the Claude Code sounds
+- Chapter 1: corrected what permission rules can skip with the built-in computer-use server
+
 ## 1.0.0 (2026-12-23)
 
 First public release.

@@ -12,7 +12,7 @@ Out of the box, Claude Code stops and asks "Allow this?" before it runs a comman
 
 By the end of this chapter you'll have:
 
-1. A `settings.json` file that pre-approves the tools you trust, so Claude can type, click and run them on its own.
+1. A `settings.json` file that pre-approves the tools you trust, so Claude can run them without asking each time.
 2. Rules that block the things you never want Claude to do, even by accident.
 3. A tested way to undo everything in under a minute.
 
@@ -101,6 +101,8 @@ Type `/exit` to leave Claude Code.
 
 <!-- SCREENSHOT 1-3: The /mcp list inside Claude Code, with the typing/clicking server visible. Save as images/1-3-mcp-list.png -->
 
+> **Using the built-in `computer-use` server?** A permission rule doesn't remove all its prompts. Claude Code still asks you to approve each app once per session, and it limits what Claude can do in some apps: browsers are view-only, and Terminal and code editors are click-only. You also need macOS 14 or newer, and you turn the server on in `/mcp` first. See Anthropic's [computer use docs](https://code.claude.com/docs/en/computer-use).
+
 ## Step 4: Add the permissions
 
 ### A starter version you can copy
@@ -182,7 +184,7 @@ Ask Claude to do a small task that uses the typing-and-clicking tool, for exampl
 Take a screenshot of my screen and tell me which apps are open.
 ```
 
-It should go ahead without the "Allow?" prompt. Stay at the keyboard and watch the first few runs.
+It should go ahead without the "Allow?" prompt for the tool itself. With the built-in `computer-use` server, you may still be asked to approve an app; that's expected. Stay at the keyboard and watch the first few runs.
 
 <!-- SCREENSHOT 1-6: Claude finishing the task with no permission prompt. Save as images/1-6-no-prompt.png -->
 
@@ -225,4 +227,4 @@ Then restart Claude Code.
 
 Next: [Chapter 2: A sound when Claude finishes](../02-reply-sound/)
 
-Source: [Claude Code permissions docs](https://code.claude.com/docs/en/permissions)
+Sources: [Claude Code permissions docs](https://code.claude.com/docs/en/permissions), [computer use docs](https://code.claude.com/docs/en/computer-use)

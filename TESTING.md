@@ -14,6 +14,7 @@ GitHub Actions (GitHub's built-in robot) runs these each time the repo changes. 
 | Secrets scan | No API keys, tokens or private keys are in any file | [scripts/check_repo.py](scripts/check_repo.py) |
 | Syntax | The JavaScript and the Mac app's build script have no typos that would stop them running | [checks.yml](.github/workflows/checks.yml) |
 | Hooks quiet mode | The `case ... esac` guard in [claude-code-hooks.json](02-reply-sound/claude-code-hooks.json) stays silent for `claude -p` and `claude --print`, and plays otherwise, in both `sh` and `bash` | [tests/test_hooks.py](tests/test_hooks.py) |
+| Sound installer | In a throwaway folder, [install.py](02-reply-sound/install.py) adds the hooks, keeps your other settings, backs up first, removes only what it added and leaves a broken file alone | [tests/test_install.py](tests/test_install.py) |
 | Extension page watcher | On fake claude.ai pages, `content.js` spots a reply starting, finishing (after 8 quiet seconds) and a permission prompt, marks the tab, and ignores look-alike buttons | [tests/content.test.mjs](tests/content.test.mjs) |
 
 To run them yourself:
@@ -21,6 +22,7 @@ To run them yourself:
 ```bash
 python3 scripts/check_repo.py
 python3 tests/test_hooks.py
+python3 tests/test_install.py
 cd tests && npm install && npm test
 ```
 
@@ -33,6 +35,8 @@ cd tests && npm install && npm test
 
 ## Not tested yet
 
+- **The one-command installer on a real Mac:** only checked by the automated test above, on Linux.
+- **Chapters 0, 1, 3, 4 and 5, start to finish:** not yet re-checked step by step by hand.
 - **Chapter 2 Part C:** the Mac app watcher as a whole, until I've re-checked it by hand.
 - **Permission-prompt sounds in Parts A and B:** only checked by the automated tests above, not yet by hand.
 - **Loading the extension in a real Chrome by a robot:** the automated tests use a fake page, not Chrome itself, and not the real claude.ai (which changes its page design from time to time).

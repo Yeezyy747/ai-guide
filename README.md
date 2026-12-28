@@ -8,12 +8,26 @@ Chapters 0 to 2 are full walkthroughs. Chapters 3 to 5 are shorter extras. [TEST
 
 > **Read [SAFETY.md](SAFETY.md) first.** Chapter 1 gives an AI more power on your computer. That's useful, and it also means the AI can act without asking you. The guide shows you how to keep that under control.
 
+## Try it in 1 minute
+
+Want a chime and a banner when Claude Code finishes or needs you? On a Mac with Claude Code installed, paste this into Terminal:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Yeezyy747/ai-guide/main/02-reply-sound/install.py -o ~/Downloads/install-claude-sounds.py && python3 ~/Downloads/install-claude-sounds.py
+```
+
+The first part downloads a small script and the second part runs it. It adds two sounds to your Claude Code settings, saves a backup first and leaves your permissions alone. [Read the script](02-reply-sound/install.py) before you run it. To remove the sounds:
+
+```bash
+python3 ~/Downloads/install-claude-sounds.py --uninstall
+```
+
 ## Contents
 
 | # | Chapter | What you get | Time |
 |---|---------|--------------|------|
 | 0 | [Getting started](00-getting-started/) | Terminal basics, installing Claude Code, your first session | 20 min |
-| 1 | [Expanding Claude Code's permissions](01-claude-code-permissions/) | Let Claude type, click and run tools without asking every time, with hard limits you choose | 15 min |
+| 1 | [Expanding Claude Code's permissions](01-claude-code-permissions/) | Cut down the "Allow?" prompts for tools you trust, with hard limits you choose | 15 min |
 | 2 | [A sound when Claude finishes](02-reply-sound/) | A chime when Claude Code or claude.ai finishes a reply or needs you | 15 min |
 | 3 | [Next ideas to try](03-next-ideas/) | Banners, spoken alerts, per-project permissions, a "never do this" list | 5 min each |
 | 4 | [Build-and-test agent loop](04-agent-loop/) | Claude splits a task among helpers, then tests and fixes the result | 5 min |
