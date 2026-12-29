@@ -2,7 +2,7 @@
 
 **Time:** about 10 minutes · **Level:** beginner · **Works on:** macOS
 
-**Last checked:** December 2026, against the Claude Code and Codex docs. The Claude Code link below was checked on a computer without a Mac; **Codex has not been tested**.
+**Last checked:** December 2026, against the Claude Code and Codex docs. The steps that make the files were run on Linux, not a Mac, and **Codex has not been tested**.
 
 New to any word here? Check the [Glossary](../GLOSSARY.md).
 

@@ -14,6 +14,7 @@ Checked against the docs for Claude Code 2.1.358.
 - Safety page: "Safe auto mode in five steps"
 - Two installable plugins: `reply-sound` and `build-and-test`
 - Checks now catch broken `#section` links and invalid plugins
+- Links that redirected now go straight to the final page, and a preview image was added in `assets/`
 
 ## 1.1.0 (2026-12-28)
 
