@@ -2,6 +2,12 @@
 
 Notable changes to this guide, newest first.
 
+## 1.2.1 (2026-12-29)
+
+- Chapters 1 and 2 each keep their own settings backup (`settings.before-chapter-1.json`, `settings.before-chapter-2.json`), and running a backup step twice no longer overwrites the first copy. Before, doing Chapter 2 after Chapter 1 replaced Chapter 1's backup, so its undo step brought the new permissions back.
+- Chapter 1's undo now says it also removes later changes, and how to remove only the permissions
+- Troubleshooting: lists every backup file, no longer says settings are read only at start, and orders chapters by number
+
 ## 1.2.0 (2026-12-28)
 
 Checked against the docs for Claude Code 2.1.358.

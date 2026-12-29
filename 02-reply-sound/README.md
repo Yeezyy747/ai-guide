@@ -108,7 +108,7 @@ Open `~/.claude/settings.json` (your Claude Code settings file). Back it up firs
 
 ```bash
 mkdir -p ~/.claude
-[ -f ~/.claude/settings.json ] && cp ~/.claude/settings.json ~/.claude/settings.backup.json
+[ -f ~/.claude/settings.json ] && [ ! -f ~/.claude/settings.before-chapter-2.json ] && cp ~/.claude/settings.json ~/.claude/settings.before-chapter-2.json
 touch ~/.claude/settings.json
 open -e ~/.claude/settings.json
 ```
@@ -240,7 +240,7 @@ Limits: it only watches the chat on screen, doesn't start after a restart, and m
 - **Option 0:** delete the `preferredNotifChannel` line.
 - **Part A, plugin:** run `claude plugin uninstall reply-sound@aa-ai-guide`.
 - **Part A, installer:** run it again with `--uninstall`.
-- **Part A, edited by hand:** remove the `"hooks"` section from `~/.claude/settings.json` (or restore your backup with `cp ~/.claude/settings.backup.json ~/.claude/settings.json`), then restart Claude Code.
+- **Part A, edited by hand:** remove the `"hooks"` section from `~/.claude/settings.json` (or restore your backup with `cp ~/.claude/settings.before-chapter-2.json ~/.claude/settings.json`), then restart Claude Code.
 - **Part B:** on `chrome://extensions`, click **Remove** on the extension.
 - **Part C:** quit `watcher` in Activity Monitor, delete "Claude Watcher" from the Applications folder in your home folder, and remove it from the Accessibility list.
 

@@ -72,13 +72,14 @@ If you already have a settings file, save a copy so you can always go back.
 
 ```bash
 mkdir -p ~/.claude
-[ -f ~/.claude/settings.json ] && cp ~/.claude/settings.json ~/.claude/settings.backup.json
+[ -f ~/.claude/settings.json ] && [ ! -f ~/.claude/settings.before-chapter-1.json ] && cp ~/.claude/settings.json ~/.claude/settings.before-chapter-1.json
 ```
 
 What these lines do:
 
 - `mkdir -p ~/.claude` makes the hidden `.claude` folder in your home folder. `-p` means "don't complain if it already exists".
-- The second line means "if `settings.json` exists, copy it to `settings.backup.json`". If you have no settings file yet, it does nothing.
+- The second line means "if `settings.json` exists, copy it to `settings.before-chapter-1.json`". If you have no settings file yet, it does nothing.
+- The middle part, `[ ! -f ... ]`, means "only if there's no backup yet". If you come back and run this step again, your first, untouched copy is kept.
 
 <!-- SCREENSHOT 1-1: Terminal after running the two backup commands. Save as images/1-1-backup.png -->
 
@@ -246,7 +247,7 @@ To turn it off, run `/sandbox` and choose **No sandbox**. Details: [sandboxing d
 To go back to how things were before this chapter:
 
 ```bash
-cp ~/.claude/settings.backup.json ~/.claude/settings.json
+cp ~/.claude/settings.before-chapter-1.json ~/.claude/settings.json
 ```
 
 If you had no settings file before, delete the one you made:
@@ -254,6 +255,8 @@ If you had no settings file before, delete the one you made:
 ```bash
 rm ~/.claude/settings.json
 ```
+
+Both commands also undo anything you added to the file after this chapter, such as Chapter 2's sounds. To keep those, open the file instead and delete only the `"permissions"` section.
 
 Then restart Claude Code.
 
