@@ -10,4 +10,4 @@ To install it, type this inside Claude Code:
 /plugin install build-and-test --marketplace Yeezyy747/ai-guide
 ```
 
-The full guide is [Chapter 4](../../04-agent-loop/).
+The full guide is [Chapter 4](../../04-agent-loop/README.md).

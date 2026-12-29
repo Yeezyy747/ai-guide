@@ -172,7 +172,7 @@ Ask Claude Code anything. You should hear Glass and see a banner. Claude Code us
 
 ## Part B: The Chrome extension for claude.ai
 
-The extension's files are in [chrome-extension/](chrome-extension/).
+The extension's files are in [chrome-extension/](chrome-extension/README.md).
 
 ### What each file does
 

@@ -31,26 +31,26 @@ claude plugin marketplace add Yeezyy747/ai-guide
 claude plugin install reply-sound@aa-ai-guide
 ```
 
-To remove: `claude plugin uninstall reply-sound@aa-ai-guide`. [Chapter 3](03-next-ideas/#6-share-your-setup-as-a-plugin) explains plugins.
+To remove: `claude plugin uninstall reply-sound@aa-ai-guide`. [Chapter 3](03-next-ideas/README.md#6-share-your-setup-as-a-plugin) explains plugins.
 
 ## Contents
 
 | # | Chapter | What you get | Time |
 |---|---------|--------------|------|
-| 0 | [Getting started](00-getting-started/) | Terminal basics, installing Claude Code, your first session | 20 min |
-| 1 | [Expanding Claude Code's permissions](01-claude-code-permissions/) | Auto and Manual mode, your own allow and deny rules, and the sandbox | 20 min |
-| 2 | [A sound when Claude finishes](02-reply-sound/) | A chime when Claude Code or claude.ai finishes a reply or needs you | 15 min |
-| 3 | [Next ideas to try](03-next-ideas/) | Banners, spoken alerts, per-project permissions, a "never do this" list | 5 min each |
-| 4 | [Build-and-test agent loop](04-agent-loop/) | Claude splits a task among helpers, then tests and fixes the result | 5 min |
-| 5 | [Claude in Chrome across tabs](05-chrome-tabs/) | Share several tabs with Claude, and stay safe from tricky pages | 10 min |
-| 6 | [One setup for every AI](06-one-setup/) | One instructions file and one skill for Claude Code and Codex | 10 min |
+| 0 | [Getting started](00-getting-started/README.md) | Terminal basics, installing Claude Code, your first session | 20 min |
+| 1 | [Expanding Claude Code's permissions](01-claude-code-permissions/README.md) | Auto and Manual mode, your own allow and deny rules, and the sandbox | 20 min |
+| 2 | [A sound when Claude finishes](02-reply-sound/README.md) | A chime when Claude Code or claude.ai finishes a reply or needs you | 15 min |
+| 3 | [Next ideas to try](03-next-ideas/README.md) | Banners, spoken alerts, per-project permissions, a "never do this" list | 5 min each |
+| 4 | [Build-and-test agent loop](04-agent-loop/README.md) | Claude splits a task among helpers, then tests and fixes the result | 5 min |
+| 5 | [Claude in Chrome across tabs](05-chrome-tabs/README.md) | Share several tabs with Claude, and stay safe from tricky pages | 10 min |
+| 6 | [One setup for every AI](06-one-setup/README.md) | One instructions file and one skill for Claude Code and Codex | 10 min |
 
 **Help pages:** [Safety](SAFETY.md) · [What's tested](TESTING.md) · [Glossary](GLOSSARY.md) · [FAQ](FAQ.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 ## How to use this guide
 
 1. Read [SAFETY.md](SAFETY.md) (2 minutes).
-2. New to Terminal? Do [Chapter 0](00-getting-started/) first. Otherwise pick any chapter.
+2. New to Terminal? Do [Chapter 0](00-getting-started/README.md) first. Otherwise pick any chapter.
 3. Each chapter starts with what you'll build and what you need, then walks you through numbered steps. Copy the commands from the grey boxes exactly.
 4. Chapters 0 to 2 end with a "Check it worked" step, a table of common problems and how to undo everything.
 5. Stuck on a word? It's in the [Glossary](GLOSSARY.md). Stuck on an error? See [Troubleshooting](TROUBLESHOOTING.md).

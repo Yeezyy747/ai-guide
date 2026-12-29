@@ -10,4 +10,4 @@ To install it, type this inside Claude Code:
 /plugin install reply-sound --marketplace Yeezyy747/ai-guide
 ```
 
-The full guide is [Chapter 2](../../02-reply-sound/).
+The full guide is [Chapter 2](../../02-reply-sound/README.md).

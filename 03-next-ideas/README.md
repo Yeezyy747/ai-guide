@@ -60,7 +60,7 @@ touch .claude/settings.local.json
 open -e .claude/settings.local.json
 ```
 
-Put the permissions from [Chapter 1](../01-claude-code-permissions/) in that file instead of `~/.claude/settings.json`. They now apply only when you run `claude` in that folder, and the file isn't shared if you upload the project to GitHub.
+Put the permissions from [Chapter 1](../01-claude-code-permissions/README.md) in that file instead of `~/.claude/settings.json`. They now apply only when you run `claude` in that folder, and the file isn't shared if you upload the project to GitHub.
 
 ## 5. A personal "never do this" list
 
@@ -91,8 +91,8 @@ A Claude Code **plugin** packages hooks, skills and other things so people can i
 
 | Plugin | What it adds | Files |
 |--------|--------------|-------|
-| `reply-sound` | The sounds from Chapter 2, Part A (Mac only) | [plugins/reply-sound](../plugins/reply-sound/) |
-| `build-and-test` | The skill from Chapter 4 | [plugins/build-and-test](../plugins/build-and-test/) |
+| `reply-sound` | The sounds from Chapter 2, Part A (Mac only) | [plugins/reply-sound](../plugins/reply-sound/README.md) |
+| `build-and-test` | The skill from Chapter 4 | [plugins/build-and-test](../plugins/build-and-test/README.md) |
 
 ```bash
 claude plugin marketplace add Yeezyy747/ai-guide

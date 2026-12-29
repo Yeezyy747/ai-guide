@@ -259,6 +259,6 @@ Then restart Claude Code.
 
 ---
 
-Next: [Chapter 2: A sound when Claude finishes](../02-reply-sound/)
+Next: [Chapter 2: A sound when Claude finishes](../02-reply-sound/README.md)
 
 Sources: [permissions](https://code.claude.com/docs/en/permissions), [permission modes](https://code.claude.com/docs/en/permission-modes), [sandbox setup](https://code.claude.com/docs/en/sandbox-setup), [computer use](https://code.claude.com/docs/en/computer-use)

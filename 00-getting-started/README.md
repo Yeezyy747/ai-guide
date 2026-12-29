@@ -126,7 +126,7 @@ Type a request in plain English and press `Return`:
 Make a file called hello.txt that says "Hello from Claude Code"
 ```
 
-Claude may ask permission before creating the file, or it may just make it. That depends on your **permission mode**, which [Chapter 1](../01-claude-code-permissions/) explains. If you see an "Allow?" question (a **permission prompt**), approve it. Then leave Claude Code and check:
+Claude may ask permission before creating the file, or it may just make it. That depends on your **permission mode**, which [Chapter 1](../01-claude-code-permissions/README.md) explains. If you see an "Allow?" question (a **permission prompt**), approve it. Then leave Claude Code and check:
 
 ```
 /exit
@@ -162,6 +162,6 @@ These start with `/` and only work inside a Claude Code session:
 
 ---
 
-Next: [Chapter 1: Expanding Claude Code's permissions](../01-claude-code-permissions/)
+Next: [Chapter 1: Expanding Claude Code's permissions](../01-claude-code-permissions/README.md)
 
 Source: [Claude Code setup docs](https://code.claude.com/docs/en/setup)
