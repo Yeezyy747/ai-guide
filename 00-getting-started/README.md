@@ -156,9 +156,9 @@ These start with `/` and only work inside a Claude Code session:
 | What you see | Why | Fix |
 |--------------|-----|-----|
 | `command not found: claude` right after installing | Terminal hasn't picked up the new install | Close Terminal completely, open a new window, try again |
-| Still `command not found` in a new window | The install folder isn't on your PATH (the list of places Terminal looks for commands) | Follow Anthropic's [Fix your PATH](https://code.claude.com/docs/en/troubleshoot-install.md#command-not-found-claude-after-installation) steps |
+| Still `command not found` in a new window | The install folder isn't on your PATH (the list of places Terminal looks for commands) | Follow Anthropic's [Fix your PATH](https://code.claude.com/docs/en/troubleshoot-install#command-not-found-claude-after-installation) steps |
 | The sign-in page says your plan doesn't include Claude Code | You're on the free plan | Upgrade to Pro or higher |
-| The install command shows an error | Network or permissions issue | Match the error on Anthropic's [troubleshooting page](https://code.claude.com/docs/en/troubleshoot-install.md#find-your-error) |
+| The install command shows an error | Network or permissions issue | Match the error on Anthropic's [troubleshooting page](https://code.claude.com/docs/en/troubleshoot-install#find-your-error) |
 
 ---
 

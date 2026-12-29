@@ -27,7 +27,7 @@ python3 tests/test_install.py
 cd tests && npm install && npm test
 ```
 
-(`npm` comes with [Node.js](https://nodejs.org), a tool for running JavaScript outside the browser.)
+(`npm` comes with [Node.js](https://nodejs.org/en), a tool for running JavaScript outside the browser.)
 
 ## Tested by hand on my Mac
 

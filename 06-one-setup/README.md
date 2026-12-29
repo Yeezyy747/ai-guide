@@ -73,6 +73,7 @@ You should see your skill. Then start `claude` (or `codex`) in this folder and a
 | `No such file or directory` from `cat` | The link points to the wrong place | Delete `.claude/skills/explain-simply` with `rm` and run Step 4 again from the project folder |
 | Claude ignores `AGENTS.md` | A `CLAUDE.md` exists here or higher up | Add the `@AGENTS.md` line |
 | The skill doesn't show up | The session started before the folder existed | Exit and start again |
+| Codex doesn't use the skill on its own | Newer Codex versions list skills by name only | Type `$` in Codex and pick the skill, or give it a name that says what it does |
 
 ## Undo
 
@@ -84,4 +85,4 @@ This deletes the practice folder and everything in it, so only run it on the pra
 
 Other AI tools may use `AGENTS.md` too. I haven't checked them, so read their docs.
 
-Sources: [Claude Code memory](https://code.claude.com/docs/en/memory), [Claude Code skills](https://code.claude.com/docs/en/skills), [Codex skills](https://developers.openai.com/codex/skills)
+Sources: [Claude Code memory](https://code.claude.com/docs/en/memory), [Claude Code skills](https://code.claude.com/docs/en/skills), [Codex skills](https://learn.chatgpt.com/docs/build-skills)

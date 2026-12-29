@@ -38,4 +38,4 @@ Claude's answer should mention every tab you added, and nothing from tabs you le
 
 Right-click a tab and choose **Remove from group**. To remove the extension, go to `chrome://extensions` and click **Remove**.
 
-Sources: [Get started with Claude in Chrome](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome), [using it safely](https://support.claude.com/en/articles/12902428), [approval modes](https://support.claude.com/en/articles/12902446)
+Sources: [Get started with Claude in Chrome](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome), [using it safely](https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely), [approval modes](https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide)
