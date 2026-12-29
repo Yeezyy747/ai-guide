@@ -37,6 +37,8 @@ Start with the general checks, then jump to the chapter you're on.
 | 0: Getting started | [Common problems](00-getting-started/README.md#common-problems) |
 | 1: Permissions | [Common problems](01-claude-code-permissions/README.md#common-problems) |
 | 2: Reply sound, Claude Code hooks | [Part A problems](02-reply-sound/README.md#part-a-problems) |
+| 5: Claude in Chrome | [Common problems](05-chrome-tabs/README.md#common-problems) |
+| 6: One setup for every AI | [Common problems](06-one-setup/README.md#common-problems) |
 | 2: Reply sound, Chrome extension | [Part B problems](02-reply-sound/README.md#part-b-problems) |
 | Traffic stats | [Test it](ANALYTICS.md#step-3-test-it) |
 

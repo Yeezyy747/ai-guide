@@ -1,0 +1,9 @@
+{
+  "name": "reply-sound",
+  "version": "1.0.0",
+  "description": "A sound and banner when Claude Code finishes or needs you (Mac only).",
+  "author": { "name": "Ayan Arvind" },
+  "homepage": "https://github.com/Yeezyy747/ai-guide",
+  "repository": "https://github.com/Yeezyy747/ai-guide",
+  "license": "MIT"
+}

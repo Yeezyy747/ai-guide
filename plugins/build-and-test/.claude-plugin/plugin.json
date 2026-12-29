@@ -1,0 +1,9 @@
+{
+  "name": "build-and-test",
+  "version": "1.0.0",
+  "description": "A skill that splits a task among helpers, then tests and fixes the result.",
+  "author": { "name": "Ayan Arvind" },
+  "homepage": "https://github.com/Yeezyy747/ai-guide",
+  "repository": "https://github.com/Yeezyy747/ai-guide",
+  "license": "MIT"
+}

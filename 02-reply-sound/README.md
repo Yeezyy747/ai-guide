@@ -2,12 +2,15 @@
 
 **Time:** about 15 minutes · **Level:** beginner · **Works on:** macOS + Google Chrome
 
+**Last checked:** December 2026, against Anthropic's docs for Claude Code 2.1.358. The sounds themselves were not re-tested for this check.
+
 New to any word here? Check the [Glossary](../GLOSSARY.md).
 
 ## What you'll build, and why
 
 You give Claude a long task, switch to another tab, and forget to come back. This chapter adds a chime so you know the moment Claude is done:
 
+- **Option 0, nothing to install:** turn on Claude Code's built-in bell. One setting, 2 minutes.
 - **Part A, Claude Code (Terminal):** a sound when Claude finishes a reply or needs your input. Takes 5 minutes.
 - **Part B, claude.ai in Chrome:** a small Chrome extension that plays a sound when a reply finishes in any claude.ai tab, even one in the background.
 
@@ -24,6 +27,33 @@ flowchart LR
   D -->|offscreen page| E[Chime plays]
   D --> F[Banner, and an orange tab<br>if Claude needs permission]
 ```
+
+## Option 0: the built-in bell (no install)
+
+Claude Code can ring your Terminal's bell by itself. It does this when it finishes or waits for permission and you seem to be away.
+
+1. Open your settings file:
+
+   ```bash
+   mkdir -p ~/.claude
+   touch ~/.claude/settings.json
+   open -e ~/.claude/settings.json
+   ```
+
+2. Add this line inside the outer `{ }` (with a comma if there are other settings). If the file is empty, paste all three lines:
+
+   ```json
+   {
+     "preferredNotifChannel": "terminal_bell"
+   }
+   ```
+
+3. Using Apple's Terminal app? It plays no bell until you tick **Audible bell** in **Terminal → Settings → Profiles → Advanced**.
+4. Restart Claude Code.
+
+On macOS 26 and earlier, Claude Code's `/terminal-setup` command (and its first-run setup question) can switch Apple Terminal's bell off again, so re-check step 3 if it goes quiet.
+
+Want to choose the sound, hear it every time, and get a banner? Use Part A. Pick one of the two, or you may hear both. Source: [terminal setup docs](https://code.claude.com/docs/en/terminal-config).
 
 ## Before you start
 
@@ -65,7 +95,14 @@ ls /System/Library/Sounds
 
 ### Step A2: Add the hooks
 
-**Shortcut:** the [one-command installer](../README.md#try-it-in-1-minute) does this step for you. To edit the file yourself, keep reading.
+**Shortcut:** the [one-command installer](../README.md#try-it-in-1-minute) does this step for you. You can also install the same hooks as a Claude Code **plugin** (a ready-made add-on):
+
+```bash
+claude plugin marketplace add Yeezyy747/ai-guide
+claude plugin install reply-sound@aa-ai-guide
+```
+
+Use one method only, or you may hear each sound twice. To edit the file yourself, keep reading.
 
 Open `~/.claude/settings.json` (your Claude Code settings file). Back it up first:
 
@@ -121,6 +158,15 @@ python3 -m json.tool ~/.claude/settings.json
 ### Step A3: Check it worked
 
 Ask Claude Code anything. You should hear Glass and see a banner. Claude Code usually notices changes to the settings file by itself; if you hear nothing, type `/exit` and start `claude` again. Typing `/hooks` shows the hooks it loaded. No banner? Turn on **Script Editor** in System Settings → Notifications.
+
+### Part A problems
+
+| What you see | Why | Fix |
+|--------------|-----|-----|
+| No sound at all | Volume is low, or the hooks didn't load | Turn up the volume, run Step A1 again, then type `/hooks` to see if they're listed |
+| `/hooks` shows nothing | A typo in `settings.json` | Run `python3 -m json.tool ~/.claude/settings.json` and fix the line it names |
+| Sound but no banner | Notifications are off for Script Editor | System Settings → Notifications → **Script Editor** |
+| Each sound plays twice | Hooks added by two methods (file, installer or plugin) | Keep one and remove the other |
 
 ---
 
@@ -191,8 +237,11 @@ Limits: it only watches the chat on screen, doesn't start after a restart, and m
 
 ## Undo
 
-- **Part A:** remove the `"hooks"` section from `~/.claude/settings.json` (or restore your backup with `cp ~/.claude/settings.backup.json ~/.claude/settings.json`), then restart Claude Code.
+- **Option 0:** delete the `preferredNotifChannel` line.
+- **Part A, plugin:** run `claude plugin uninstall reply-sound@aa-ai-guide`.
+- **Part A, installer:** run it again with `--uninstall`.
+- **Part A, edited by hand:** remove the `"hooks"` section from `~/.claude/settings.json` (or restore your backup with `cp ~/.claude/settings.backup.json ~/.claude/settings.json`), then restart Claude Code.
 - **Part B:** on `chrome://extensions`, click **Remove** on the extension.
 - **Part C:** quit `watcher` in Activity Monitor, delete "Claude Watcher" from the Applications folder in your home folder, and remove it from the Accessibility list.
 
-Source: [Claude Code hooks guide](https://code.claude.com/docs/en/hooks-guide)
+Sources: [hooks guide](https://code.claude.com/docs/en/hooks-guide), [terminal setup](https://code.claude.com/docs/en/terminal-config)

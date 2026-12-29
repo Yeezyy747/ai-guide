@@ -1,6 +1,30 @@
 # Safety first
 
-Chapter 1 removes some of the "Can I do this?" prompts Claude Code shows you. Those prompts are a safety feature. Before you remove any, know what you give up.
+Claude Code can run commands and change files on your computer. Newer versions start in **auto mode**, where it often does this without asking you. Know what that means before you use it, and before you allow more in Chapter 1.
+
+## Safe auto mode in five steps
+
+In auto mode a second AI, called a **classifier**, checks actions and blocks ones that look dangerous. By default that includes running a script straight from the internet, mass deletion, force-pushing to GitHub and sending private data out. It helps, but it is an AI making judgment calls, so it can miss things.
+
+1. **Know which mode you're in.** The bottom of the screen says `⏵⏵ auto mode on` or `⏸ manual mode on`. `Shift + Tab` switches.
+2. **Add deny rules** for things that must never happen. They work in every mode (see Chapter 1).
+3. **Add ask rules** for things you want to see first, like `Bash(git push *)`. Claude asks even in auto mode.
+4. **Turn on the sandbox** with `/sandbox` ([how, and its limits](01-claude-code-permissions/README.md#a-second-wall-the-sandbox)).
+5. **Use Manual mode for anything sensitive:** accounts, money, other people's files, or instructions copied from a stranger.
+
+To always start in Manual mode, put this in `~/.claude/settings.json`:
+
+```json
+{
+  "permissions": {
+    "defaultMode": "default"
+  }
+}
+```
+
+**Never use `--dangerously-skip-permissions`** on your everyday computer. It turns the checks off. It belongs only inside a **container** or **virtual machine** (a sealed-off pretend computer that you can throw away).
+
+Sources: [permission modes](https://code.claude.com/docs/en/permission-modes), [sandboxing](https://code.claude.com/docs/en/sandboxing).
 
 ## What broad permissions mean
 
@@ -8,7 +32,7 @@ Chapter 1 removes some of the "Can I do this?" prompts Claude Code shows you. Th
 - **Typing and clicking reach everything on screen.** A tool that can type and click on your computer can reach your email, your bank tab, and your settings, not just your project.
 - **`bypassPermissions` mode skips almost all prompts.** Anthropic's docs say to use it only in isolated environments like containers or virtual machines. This guide does not recommend it on your everyday computer.
 
-**Deny rules are not a full safety net.** A rule like `Read(~/.ssh/**)` or `Bash(rm -rf *)` covers that tool and pattern only. A tool that types and clicks on your screen can do the same things another way.
+**Deny rules are not a full safety net.** A rule like `Read(~/.ssh/**)` or `Bash(rm -rf *)` covers that tool and pattern only. Some other commands (for example a script that opens files itself) or a tool that types and clicks on your screen can do the same things another way.
 
 ## How to keep it under control
 
@@ -28,5 +52,9 @@ Chapter 1 removes some of the "Can I do this?" prompts Claude Code shows you. Th
 ## Never commit secrets
 
 Before you share your own settings, remove API keys, tokens, passwords and anything else private, like your username or home folder path. The config and code files in this repo contain no keys, tokens or passwords, and an automated check scans for them on every change (see [TESTING.md](TESTING.md)).
+
+## Browsers and web pages
+
+An AI that reads web pages can be tricked by text hidden in them. [Chapter 5](05-chrome-tabs/) shows how to limit the damage with a separate Chrome profile and manual approvals.
 
 Source: [Claude Code permissions docs](https://code.claude.com/docs/en/permissions).

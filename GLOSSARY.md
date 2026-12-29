@@ -31,6 +31,16 @@ Every technical word used in this guide, in plain English. If a word confuses yo
   - **ask:** always ask me first
   - **deny:** never do it
 - **Permission mode:** Claude Code's overall attitude to asking. Set with the `defaultMode` key. `bypassPermissions` skips almost every prompt and is only meant for isolated setups.
+- **Auto mode:** the permission mode where Claude Code mostly doesn't ask you; a classifier checks actions instead.
+- **Manual mode:** the permission mode where Claude Code asks you. In settings it's called `default`.
+- **Classifier:** a second AI that looks at an action before it runs and blocks it if it seems unsafe.
+- **Sandbox:** limits your computer puts around a program, here around the Terminal commands Claude runs.
+- **Container / virtual machine:** a sealed-off pretend computer inside your real one, which you can delete without harming anything.
+- **Plugin:** a bundle of hooks, skills or tools that installs in one step.
+- **Marketplace:** a list that tells Claude Code where to find plugins.
+- **AGENTS.md / CLAUDE.md:** plain text files of instructions an AI coding tool reads before it starts.
+- **Codex:** OpenAI's AI coding tool.
+- **Symlink:** a signpost file that points to another file or folder.
 - **MCP (Model Context Protocol):** a standard way to plug extra tools into an AI. **An MCP server** is the add-on; **an MCP tool** is one action it offers (for example "click" or "type"). Tool names look like `mcp__<server>__<tool>`.
 - **Hook:** a command Claude Code runs automatically at a certain moment.
 - **Event:** the moment that triggers a hook. `Stop` means "Claude finished replying"; `Notification` means "Claude needs you".
@@ -52,6 +62,8 @@ Every technical word used in this guide, in plain English. If a word confuses yo
 - **manifest.json:** the extension's ID card. It tells Chrome the extension's name, version, which websites it works on and what it's allowed to do.
 - **Content script:** a JavaScript file the extension runs inside a web page (here, claude.ai) so it can watch what happens on the page.
 - **Service worker / background script:** a JavaScript file that runs in the background, separate from any page.
+- **Side panel:** a column that opens beside the web page in Chrome.
+- **Chrome profile:** a separate set of logins, history and extensions inside Chrome.
 - **Manifest V3:** the current format for Chrome extensions. Older formats no longer load in Chrome.
 - **Offscreen document:** a hidden page an extension uses for things a service worker can't do, like playing sound.
 - **Tab group:** Chrome's coloured bundle of tabs. The extension in Chapter 2 moves a tab into an orange group when Claude needs you.

@@ -4,6 +4,8 @@
 
 **Time:** about 20 minutes · **Level:** total beginner · **Works on:** macOS
 
+**Last checked:** December 2026, against Anthropic's docs for Claude Code 2.1.358.
+
 Never opened Terminal before? Start here. By the end you'll know the handful of Terminal commands this guide uses, and you'll have Claude Code installed, signed in and answering you.
 
 New to any word here? Check the [Glossary](../GLOSSARY.md).
@@ -124,7 +126,7 @@ Type a request in plain English and press `Return`:
 Make a file called hello.txt that says "Hello from Claude Code"
 ```
 
-Claude will ask permission before creating the file. That "Allow?" question is the **permission prompt** that [Chapter 1](../01-claude-code-permissions/) teaches you to control. Approve it, then check:
+Claude may ask permission before creating the file, or it may just make it. That depends on your **permission mode**, which [Chapter 1](../01-claude-code-permissions/) explains. If you see an "Allow?" question (a **permission prompt**), approve it. Then leave Claude Code and check:
 
 ```
 /exit

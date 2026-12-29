@@ -3,7 +3,9 @@
 Checks that:
 - every .json file is valid JSON
 - the Chrome extension's manifest is Manifest V3 and every file it uses exists
-- every relative link in the Markdown files points to a file that exists
+- every relative link in the Markdown files points to a file that exists,
+  and every #section part points to a real heading
+- the plugin copies of the hooks and the skill match the chapter originals
 - no leftover placeholders are in the guide
 - no API keys, tokens or private keys are in any file
 
@@ -44,15 +46,44 @@ for f in sorted(set(used)):
     if not (ext / f).exists():
         errors.append(f"chrome-extension: {f} is used but missing")
 
-# 3. Relative links in Markdown
+# 3. Relative links in Markdown, including #section links
 LINK = re.compile(r"\]\(([^)\s]+)\)")
+
+
+def anchors(md):
+    """The #names GitHub gives the headings of a Markdown file."""
+    text = re.sub(r"^ *```.*?^ *```", "", md.read_text(), flags=re.S | re.M)
+    found, seen = set(), {}
+    for title in re.findall(r"^#{1,6} +(.+?) *$", text, flags=re.M):
+        title = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", title)
+        slug = re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-")
+        n = seen.get(slug, 0)
+        seen[slug] = n + 1
+        found.add(f"{slug}-{n}" if n else slug)
+    return found
+
+
 for md in files("*.md"):
     for target in LINK.findall(md.read_text()):
-        if re.match(r"^(https?:|mailto:|#)", target) or target.startswith("../../issues"):
+        if re.match(r"^(https?:|mailto:)", target) or target.startswith("../../issues"):
             continue
-        path = (md.parent / target.split("#")[0]).resolve()
+        name, _, section = target.partition("#")
+        path = (md.parent / name).resolve() if name else md
         if not path.exists():
             errors.append(f"{md.relative_to(ROOT)}: broken link to {target}")
+            continue
+        if section:
+            page = path / "README.md" if path.is_dir() else path
+            if page.suffix == ".md" and section not in anchors(page):
+                errors.append(f"{md.relative_to(ROOT)}: no section for link {target}")
+
+# Plugin copies must match the originals
+for original, copy in [
+    ("02-reply-sound/claude-code-hooks.json", "plugins/reply-sound/hooks/hooks.json"),
+    ("04-agent-loop/SKILL.md", "plugins/build-and-test/skills/agent-build-test-loop/SKILL.md"),
+]:
+    if (ROOT / original).read_bytes() != (ROOT / copy).read_bytes():
+        errors.append(f"{copy}: differs from {original}")
 
 # 4. Leftover placeholders
 for md in files("*.md"):

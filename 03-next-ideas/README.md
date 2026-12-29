@@ -2,6 +2,8 @@
 
 You now know how to edit `settings.json`, write permission rules and add hooks. These small projects reuse those exact skills. Each one has the code ready to copy.
 
+**Last checked:** December 2026, against Anthropic's docs. These extras have not been re-tested by hand.
+
 New to any word here? Check the [Glossary](../GLOSSARY.md).
 
 ## 1. Different sounds for "done" and "needs you"
@@ -62,7 +64,7 @@ Put the permissions from [Chapter 1](../01-claude-code-permissions/) in that fil
 
 ## 5. A personal "never do this" list
 
-Deny rules always win, so a short deny list protects you whatever else you allow:
+Deny rules always win over allow rules, so a short deny list is a good backstop. It isn't complete: a different command or tool can sometimes do the same thing another way.
 
 ```json
 "permissions": {
@@ -85,9 +87,21 @@ Deny rules always win, so a short deny list protects you whatever else you allow
 
 ## 6. Share your setup as a plugin
 
-A Claude Code **plugin** packages hooks (and other things) so other people can install them in one step. The sound hooks from Chapter 2 are a good first plugin. Anthropic's [plugin docs](https://code.claude.com/docs/en/plugins/overview) explain the folder layout, and you can submit a finished plugin to Anthropic's directory from [claude.ai/directory/manage](https://claude.ai/directory/manage).
+A Claude Code **plugin** packages hooks, skills and other things so people can install them in one step. A **marketplace** is the list that tells Claude Code where to find plugins. This repo is one, with two plugins you can read as examples:
 
-Keep permission changes out of a plugin. Anthropic's security check looks for plugins that change Claude's permission settings, and people should choose their own permissions anyway.
+| Plugin | What it adds | Files |
+|--------|--------------|-------|
+| `reply-sound` | The sounds from Chapter 2, Part A (Mac only) | [plugins/reply-sound](../plugins/reply-sound/) |
+| `build-and-test` | The skill from Chapter 4 | [plugins/build-and-test](../plugins/build-and-test/) |
+
+```bash
+claude plugin marketplace add Yeezyy747/ai-guide
+claude plugin install build-and-test@aa-ai-guide
+```
+
+To make your own, start with Anthropic's [marketplace guide](https://code.claude.com/docs/en/plugins/create-marketplace), and check your files with `claude plugin validate .`
+
+Your own marketplace needs no approval. Anthropic's directory is separate: you submit at [claude.ai/directory/manage](https://claude.ai/directory/manage), it needs a paid plan, and unless your organization is verified it refuses plugins that contain hooks ([publishing docs](https://code.claude.com/docs/en/plugins/publish)). Its security scan also looks for plugins that change Claude's permission settings, so keep permissions out of plugins.
 
 ---
 

@@ -10,7 +10,8 @@ GitHub Actions (GitHub's built-in robot) runs these each time the repo changes. 
 |-------|----------------|------|
 | JSON check | Every settings and manifest file is valid JSON, so copying it won't break your settings | [scripts/check_repo.py](scripts/check_repo.py) |
 | Extension files | The extension is Manifest V3 (Chrome's current extension format) and every file it uses is there | [scripts/check_repo.py](scripts/check_repo.py) |
-| Links | Every link between pages in this guide goes somewhere real | [scripts/check_repo.py](scripts/check_repo.py) |
+| Links | Every link between pages in this guide goes to a file, and every `#section` link goes to a real heading | [scripts/check_repo.py](scripts/check_repo.py) |
+| Plugins | Both plugins and the marketplace list pass `claude plugin validate`, and their files match the chapter copies | [checks.yml](.github/workflows/checks.yml), [scripts/check_repo.py](scripts/check_repo.py) |
 | Secrets scan | No API keys, tokens or private keys are in any file | [scripts/check_repo.py](scripts/check_repo.py) |
 | Syntax | The JavaScript and the Mac app's build script have no typos that would stop them running | [checks.yml](.github/workflows/checks.yml) |
 | Hooks quiet mode | The `case ... esac` guard in [claude-code-hooks.json](02-reply-sound/claude-code-hooks.json) stays silent for `claude -p` and `claude --print`, and plays otherwise, in both `sh` and `bash` | [tests/test_hooks.py](tests/test_hooks.py) |
@@ -33,10 +34,17 @@ cd tests && npm install && npm test
 - Chapter 2 Part A: the hooks play a sound when Claude Code finishes a reply.
 - Chapter 2 Part B: the extension chimes when a reply finishes on claude.ai.
 
+## Tested once on Linux (December 2026)
+
+- Adding this repo as a marketplace and installing and removing both plugins, in a throwaway home folder, with Claude Code 2.1.358.
+- The Chapter 6 commands that create the skill and the link.
+
 ## Not tested yet
 
+- **Plugin sounds on a real Mac,** and **Chapter 6 with Codex.**
+- **The built-in bell (Chapter 2, Option 0), the sandbox steps (Chapter 1) and the Chapter 5 safety steps:** written from Anthropic's docs.
 - **The one-command installer on a real Mac:** only checked by the automated test above, on Linux.
-- **Chapters 0, 1, 3, 4 and 5, start to finish:** not yet re-checked step by step by hand.
+- **Chapters 0, 1, 3, 4, 5 and 6, start to finish:** not yet re-checked step by step by hand.
 - **Chapter 2 Part C:** the Mac app watcher as a whole, until I've re-checked it by hand.
 - **Permission-prompt sounds in Parts A and B:** only checked by the automated tests above, not yet by hand.
 - **Loading the extension in a real Chrome by a robot:** the automated tests use a fake page, not Chrome itself, and not the real claude.ai (which changes its page design from time to time).

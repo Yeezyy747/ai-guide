@@ -37,6 +37,13 @@ jobs:
       - name: Test the one-command sound installer
         run: python3 tests/test_install.py
 
+      - name: Check the plugins and the marketplace list
+        run: |
+          npm install --global --no-audit --no-fund @anthropic-ai/claude-code@2.1.358
+          claude plugin validate --strict .
+          claude plugin validate --strict plugins/reply-sound
+          claude plugin validate --strict plugins/build-and-test
+
       - name: Test the extension's page watcher on fake claude.ai pages
         working-directory: tests
         run: |

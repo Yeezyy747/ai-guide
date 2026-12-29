@@ -1,0 +1,9 @@
+{
+  "name": "aa-ai-guide",
+  "description": "The setups from AA's beginner AI guide, as installable plugins.",
+  "owner": { "name": "Ayan Arvind" },
+  "plugins": [
+    { "name": "reply-sound", "source": "./plugins/reply-sound", "description": "A sound and banner when Claude Code finishes or needs you (Mac only)." },
+    { "name": "build-and-test", "source": "./plugins/build-and-test", "description": "A skill that splits a task among helpers, then tests and fixes the result." }
+  ]
+}

@@ -1,18 +1,33 @@
 # Chapter 1: Expanding Claude Code's permissions
 
-**Time:** about 15 minutes · **Level:** beginner · **Works on:** macOS
+**Time:** about 20 minutes · **Level:** beginner · **Works on:** macOS
+
+**Last checked:** December 2026, against Anthropic's docs for Claude Code 2.1.358.
 
 New to any word here? Check the [Glossary](../GLOSSARY.md).
 
-> **Read [SAFETY.md](../SAFETY.md) before you start.** This chapter lets Claude act without asking you each time. You'll also learn how to limit that power.
+> **Read [SAFETY.md](../SAFETY.md) before you start.** This chapter is about what Claude may do without asking you, and how to limit that power.
 
 ## What you'll build, and why
 
-Out of the box, Claude Code stops and asks "Allow this?" before it runs a command, edits a file, or uses a tool that types and clicks on your screen. That's safe, but on a long task you end up clicking "Allow" over and over.
+How often Claude Code asks "Allow this?" depends on its **permission mode** (its overall attitude to asking). There are two you'll meet most:
+
+| Mode | What happens | Line at the bottom of the screen |
+|------|--------------|----------------------------------|
+| **Auto** (the default since version 2.1.283) | Claude mostly gets on with it. A second AI, called a **classifier**, checks risky actions and blocks the ones that look unsafe | `⏵⏵ auto mode on` |
+| **Manual** (called `default` in settings) | Claude asks you before it runs commands or uses add-on tools | `⏸ manual mode on` |
+
+Press `Shift + Tab` inside Claude Code to switch. So if you expected lots of "Allow?" prompts and don't see them, you're probably in auto mode.
+
+Permission rules matter in both modes:
+
+- **deny** rules block an action in every mode. These are your hard limits.
+- **ask** rules make Claude ask you, even in auto mode.
+- **allow** rules save you clicks in Manual mode. In auto mode Claude Code ignores very broad ones, such as `Bash(*)`, until you switch back.
 
 By the end of this chapter you'll have:
 
-1. A `settings.json` file that pre-approves the tools you trust, so Claude can run them without asking each time.
+1. A `settings.json` file that pre-approves the tools you trust, so Manual mode stops asking about them.
 2. Rules that block the things you never want Claude to do, even by accident.
 3. A tested way to undo everything in under a minute.
 
@@ -178,7 +193,7 @@ You should see your allow, ask and deny rules listed.
 
 ## Step 7: Check it worked
 
-Ask Claude to do a small task that uses the typing-and-clicking tool, for example:
+Press `Shift + Tab` until the bottom line says `⏸ manual mode on`. (In auto mode Claude may skip the prompt anyway, so the test would prove nothing.) Then ask Claude to do a small task that uses the typing-and-clicking tool, for example:
 
 ```
 Take a screenshot of my screen and tell me which apps are open.
@@ -195,7 +210,7 @@ It should go ahead without the "Allow?" prompt for the tool itself. With the bui
 | Claude still asks every time | Claude Code wasn't restarted, or the tool name doesn't match | Type `/exit`, run `claude` again; recheck the name with `/mcp` |
 | `Expecting ',' delimiter` | Missing comma between items | Add a comma between the two items on the line it names |
 | `Expecting property name enclosed in double quotes` | A comma after the last item, or curly quotes | Remove the last comma in that list; retype quotes with smart quotes off |
-| A rule like `mcp__server__tool(something)` is ignored | Claude Code skips `mcp__` rules with brackets | Use the bare name, like `mcp__server__tool` or `mcp__server__*` |
+| An `allow` rule like `mcp__server__tool(something)` is ignored | Claude Code skips MCP `allow` rules with brackets | Use the bare name, like `mcp__server__tool` or `mcp__server__*` |
 | `"*"` in `allow` does nothing | Claude Code ignores a bare `*` allow on purpose | Name the server: `mcp__<server>__*` |
 | The rule works in one project but not another | It's in that project's `.claude/settings.local.json` | Move it to `~/.claude/settings.json` if you want it everywhere |
 
@@ -206,6 +221,25 @@ Give Claude only as much as the task needs:
 - **Allow one tool, not the whole server:** `"mcp__computer-use__screenshot"` instead of `"mcp__computer-use__*"`.
 - **Keep powerful rules in one project:** put them in `<project>/.claude/settings.local.json` instead of your personal file.
 - **Lock yourself out of skip-everything mode:** add `"disableBypassPermissionsMode": "disable"` inside `"permissions"`.
+
+## A second wall: the sandbox
+
+A **sandbox** is a fenced-off area that your Mac puts around the Terminal commands Claude runs. Even if a command gets approved, it can't write outside the fence. On a Mac there's nothing to install.
+
+1. Inside Claude Code, type `/sandbox` and press `Return`.
+2. On the **Mode** tab, choose **Sandbox commands, with regular permissions**. Your rules still decide what gets asked.
+3. If you use auto mode, type `/exit` and start `claude` again.
+
+With it on, commands can write only to the folder you started Claude Code in, plus a temporary folder.
+
+Know what it doesn't do:
+
+- Commands can still **read** most of your files, including many passwords and keys stored in files.
+- It only covers Terminal commands. Hooks, add-on tools (MCP servers) and tools that type and click run outside it.
+- If a command is blocked, Claude can ask to run it again outside the sandbox. In auto mode that can happen without asking you. To stop it, turn on **Strict sandbox mode** on the **Overrides** tab of `/sandbox`.
+- Anthropic says it is **not a security boundary**: it catches mistakes, not a determined attacker.
+
+To turn it off, run `/sandbox` and choose **No sandbox**. Details: [sandboxing docs](https://code.claude.com/docs/en/sandboxing).
 
 ## Undo
 
@@ -227,4 +261,4 @@ Then restart Claude Code.
 
 Next: [Chapter 2: A sound when Claude finishes](../02-reply-sound/)
 
-Sources: [Claude Code permissions docs](https://code.claude.com/docs/en/permissions), [computer use docs](https://code.claude.com/docs/en/computer-use)
+Sources: [permissions](https://code.claude.com/docs/en/permissions), [permission modes](https://code.claude.com/docs/en/permission-modes), [sandbox setup](https://code.claude.com/docs/en/sandbox-setup), [computer use](https://code.claude.com/docs/en/computer-use)

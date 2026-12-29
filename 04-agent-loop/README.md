@@ -2,17 +2,28 @@
 
 A **skill** is a saved set of instructions Claude can reuse. This one has Claude split a task among helpers, then has a fresh helper test the result, for up to 3 rounds.
 
+**Last checked:** December 2026, against Anthropic's docs. Not re-tested step by step.
+
 ## Set it up
 
-1. Download [SKILL.md](SKILL.md).
-2. In Claude Code:
+1. Read the skill first: [SKILL.md](SKILL.md). It's short.
+2. In Terminal (not inside Claude Code), download it straight into your skills folder:
 
 ```bash
 mkdir -p ~/.claude/skills/agent-build-test-loop
-cp ~/Downloads/SKILL.md ~/.claude/skills/agent-build-test-loop/
+curl -fsSL https://raw.githubusercontent.com/Yeezyy747/ai-guide/main/04-agent-loop/SKILL.md -o ~/.claude/skills/agent-build-test-loop/SKILL.md
 ```
 
 3. Restart Claude Code and type: `run the agent loop on <your task>`
+
+Or install it as a plugin instead (use one method, not both):
+
+```bash
+claude plugin marketplace add Yeezyy747/ai-guide
+claude plugin install build-and-test@aa-ai-guide
+```
+
+To remove it: `rm -r ~/.claude/skills/agent-build-test-loop`, or `claude plugin uninstall build-and-test@aa-ai-guide`.
 
 Helpers use more of your plan's usage limit than a normal chat.
 

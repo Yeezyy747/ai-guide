@@ -2,6 +2,19 @@
 
 Notable changes to this guide, newest first.
 
+## 1.2.0 (2026-12-28)
+
+Checked against the docs for Claude Code 2.1.358.
+
+- Chapter 1: explains auto mode and Manual mode, and adds the sandbox
+- Chapter 2: built-in bell option (nothing to install), plugin install, and the missing "Part A problems" table
+- Chapter 4: one command downloads the skill to the right place
+- Chapter 5: rewritten with prompt-injection safety, a separate Chrome profile and approval modes
+- New Chapter 6: one instructions file and skill for Claude Code and Codex
+- Safety page: "Safe auto mode in five steps"
+- Two installable plugins: `reply-sound` and `build-and-test`
+- Checks now catch broken `#section` links and invalid plugins
+
 ## 1.1.0 (2026-12-28)
 
 - One-command installer (and uninstaller) for the Claude Code sounds
