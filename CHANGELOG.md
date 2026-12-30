@@ -2,6 +2,11 @@
 
 Notable changes to this guide, newest first.
 
+## 1.2.2 (2026-12-30)
+
+- Chapter 4 is now a full short lesson: what it does, a practice task, how to check the skill loaded, common problems and undo
+- Chapter 3: where each snippet goes, how to check it and how to undo it
+
 ## 1.2.1 (2026-12-29)
 
 - Chapters 1 and 2 each keep their own settings backup (`settings.before-chapter-1.json`, `settings.before-chapter-2.json`), and running a backup step twice no longer overwrites the first copy. Before, doing Chapter 2 after Chapter 1 replaced Chapter 1's backup, so its undo step brought the new permissions back.

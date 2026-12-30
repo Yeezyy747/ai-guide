@@ -6,6 +6,13 @@ You now know how to edit `settings.json`, write permission rules and add hooks. 
 
 New to any word here? Check the [Glossary](../GLOSSARY.md).
 
+## How to use these snippets
+
+1. **Back up first**, as in [Chapter 2, Step A2](../02-reply-sound/README.md#step-a2-add-the-hooks).
+2. **Put each snippet in the right section** of `~/.claude/settings.json`: the hook ideas (1 to 3) go inside `"hooks": { }`, and the permission rules in ideas 4 and 5 go inside `"permissions": { }` (idea 4 puts them in a project's own file instead). If you already have a `"Stop"` or `"Notification"` list from Chapter 2, change that list instead of adding a second one.
+3. **Check for typos** with `python3 -m json.tool ~/.claude/settings.json`. No error means it's fine.
+4. **To undo**, delete the lines you added, or copy your backup back.
+
 ## 1. Different sounds for "done" and "needs you"
 
 Give the two events different sounds so you know, without looking, whether Claude finished or is waiting on you. In your `hooks` section:
