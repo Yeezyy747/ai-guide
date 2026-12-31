@@ -10,11 +10,14 @@ New to any word here? Check the [Glossary](../GLOSSARY.md).
 
 You give Claude a long task, switch to another tab, and forget to come back. This chapter adds a chime so you know the moment Claude is done:
 
-- **Option 0, nothing to install:** turn on Claude Code's built-in bell. One setting, 2 minutes.
+- **Option 0, nothing to install:** turn on Claude Code's built-in bell. One line, 1 minute.
+- **Option 1, on your phone:** Claude Code's built-in phone alerts, for when you walk away from the Mac. 5 minutes.
 - **Part A, Claude Code (Terminal):** a sound when Claude finishes a reply or needs your input. Takes 5 minutes.
 - **Part B, claude.ai in Chrome:** a small Chrome extension that plays a sound when a reply finishes in any claude.ai tab, even one in the background.
 
 - **Part C, Claude Mac app (experimental):** a small watcher app.
+
+Claude can now do some of this by itself. [Do you still need this?](../BUILT-IN.md) compares the built-in alerts with the ones in this chapter, so you can pick the smallest one that works for you.
 
 The parts don't depend on each other. [TESTING.md](../TESTING.md) lists what has been tested for each part.
 
@@ -32,30 +35,41 @@ flowchart LR
 
 Claude Code can ring your Terminal's bell by itself. It does this when it finishes or waits for permission and you seem to be away.
 
-1. Open your settings file:
+**Using iTerm2, Ghostty or Kitty instead of Apple's Terminal?** Claude Code already shows a banner there without any setup (in iTerm2 you first switch on its alerts). You can skip these steps, which swap that banner for a bell.
 
-   ```bash
-   mkdir -p ~/.claude
-   touch ~/.claude/settings.json
-   open -e ~/.claude/settings.json
+1. Inside Claude Code, type this and press `Return`:
+
+   ```
+   /config notifChannel=terminal_bell
    ```
 
-2. Add this line inside the outer `{ }` (with a comma if there are other settings). If the file is empty, paste all three lines:
+   It should answer `Set Local notifications to terminal_bell`. (You can also type `/config` and change **Local notifications** in the list.)
 
-   ```json
-   {
-     "preferredNotifChannel": "terminal_bell"
-   }
-   ```
+2. Using Apple's Terminal app? It plays no bell until you tick **Audible bell** in **Terminal → Settings → Profiles → Advanced**.
+3. To test it, ask Claude something and then don't touch the keyboard. The bell isn't instant: it rings about a minute after Claude finishes, or about 6 seconds after a permission question appears, and only if you haven't typed since.
 
-3. Using Apple's Terminal app? It plays no bell until you tick **Audible bell** in **Terminal → Settings → Profiles → Advanced**.
-4. Restart Claude Code.
+On macOS 26 and earlier, Claude Code's `/terminal-setup` command (and its first-run setup question) can switch Apple Terminal's bell off again, so re-check step 2 if it goes quiet.
 
-On macOS 26 and earlier, Claude Code's `/terminal-setup` command (and its first-run setup question) can switch Apple Terminal's bell off again, so re-check step 3 if it goes quiet.
+Want to choose the sound, hear it the moment Claude finishes, and get a banner in any terminal? Use Part A. Pick one of the two, or you may hear both. Source: [terminal setup docs](https://code.claude.com/docs/en/terminal-config).
 
-Want to choose the sound, hear it every time, and get a banner? Use Part A. Pick one of the two, or you may hear both. Source: [terminal setup docs](https://code.claude.com/docs/en/terminal-config).
+## Option 1: an alert on your phone (no install on your Mac)
 
-## Before you start
+Claude Code can send a **push notification** (an alert from an app) to your phone. It works through **Remote Control**, a built-in feature that lets you see and steer a Claude Code session from the Claude app.
+
+> **Know what you're turning on:** while Remote Control is on, anyone signed in to your Claude account can read that session and tell Claude what to do on your Mac. Only use it on your own account.
+
+1. On your phone, install the Claude app, sign in with the same account you use for Claude Code, and allow notifications when it asks.
+2. On your Mac, inside Claude Code, type `/config` and turn on both of these:
+   - **Push when Claude decides:** for example, when a long task finishes.
+   - **Push when actions required:** when Claude is waiting for your permission or an answer.
+3. Type `/remote-control`. The first time, pick **Enable Remote Control**.
+4. Test it. Ask `Wait one minute, then notify me on my phone`, and don't type in that window while you wait. Claude Code skips phone alerts while you're typing.
+
+Your Mac has to stay awake with Claude Code open. If `/config` says **No mobile registered**, open the Claude app on your phone once. For the rest, see Anthropic's [phone notification docs](https://code.claude.com/docs/en/remote-control#mobile-push-notifications).
+
+To stop, type `/remote-control` again and disconnect.
+
+## Before you start (Parts A to C)
 
 - **A Mac.** The sound command, `afplay`, comes with macOS.
 - **For Part A:** Claude Code installed. Check with `claude --version` in Terminal.
@@ -71,7 +85,7 @@ A **hook** is a command Claude Code runs automatically at a certain moment, call
 | Event | When it fires |
 |-------|---------------|
 | `Stop` | Claude has finished replying |
-| `Notification` | Claude needs you, for example to approve an action |
+| `Notification` | Claude needs you, for example to approve an action. For a permission question, it fires once the question has waited about 6 seconds without you typing |
 
 The command we'll run is `afplay`, the Mac's built-in sound player.
 
@@ -145,7 +159,7 @@ In TextEdit, turn off **Edit → Substitutions → Smart Quotes**. These are the
 
 If the file is empty, paste the whole block. If it already has settings, add only the `"hooks"` part inside the outer `{ }`, separated by a comma.
 
-`Stop` plays **Glass** when a reply finishes. `Notification` with `permission_prompt` plays **Sosumi** when Claude needs your approval. Each also shows a Mac banner. The `case ... esac` part at the start keeps background runs (`claude -p`) silent, so scripts that call Claude many times don't chime over and over.
+`Stop` plays **Glass** when a reply finishes. `Notification` with `permission_prompt` plays **Sosumi** when Claude has been waiting about 6 seconds for your approval (answer sooner and it stays quiet). Each also shows a Mac banner. The `case ... esac` part at the start keeps background runs (`claude -p`) silent, so scripts that call Claude many times don't chime over and over.
 
 Claude Code runs each hook command in `sh`, the Mac's basic command runner, so the command line works exactly as if you typed it in Terminal.
 
@@ -167,12 +181,16 @@ Ask Claude Code anything. You should hear Glass and see a banner. Claude Code us
 | `/hooks` shows nothing | A typo in `settings.json` | Run `python3 -m json.tool ~/.claude/settings.json` and fix the line it names |
 | Sound but no banner | Notifications are off for Script Editor | System Settings → Notifications → **Script Editor** |
 | Each sound plays twice | Hooks added by two methods (file, installer or plugin) | Keep one and remove the other |
+| Sosumi doesn't play for a permission question | You answered or typed within about 6 seconds, or auto mode decided without asking you | Nothing to fix |
+| Glass plays but Claude carries on working | `Stop` fires at the end of every reply. Claude can end a reply while its helpers still work in the background, or while a `/goal` is active | Type `/tasks` to see what's still running |
 
 ---
 
 ## Part B: The Chrome extension for claude.ai
 
 The extension's files are in [chrome-extension/](chrome-extension/README.md).
+
+**Try the built-in switch first.** claude.ai has its own alert: click your profile (bottom left) → **Settings → General**, and under **Notifications** turn on **Response completions**. I haven't tested it, I found no Anthropic help page for it, and some people have reported that it doesn't always fire. The extension is still worth it if you want different sounds for "done" and "needs you", or the orange tab.
 
 ### What each file does
 
@@ -222,6 +240,8 @@ No banner? Turn on **Google Chrome** in System Settings → Notifications. Each 
 
 ## Part C: The Claude Mac app (experimental)
 
+**You may not need this.** In the Claude app's **Code** tab, the app already shows a notification when a session finishes and you're looking at something else ([docs](https://code.claude.com/docs/en/desktop#get-notified-when-a-session-finishes)). For normal chats, try the **Response completions** switch from Part B first. This watcher is for chats, if that switch doesn't work for you.
+
 A small app watches the Claude window and plays Glass when a reply finishes, or Sosumi for a permission request. It switches on the Claude app's accessibility mode so it can read the window, and never clicks or types.
 
 > **Caution:** it needs **Accessibility** access, which lets an app read and control other apps. Read [main.swift](mac-app-watcher/main.swift) first if you're unsure.
@@ -229,7 +249,7 @@ A small app watches the Claude window and plays Glass when a reply finishes, or 
 1. Install Apple's developer tools (needed to build the app): `xcode-select --install`
 2. Download the ZIP as in Step B1, then run: `bash ~/Downloads/ai-guide-main/02-reply-sound/mac-app-watcher/build.sh`
 3. Open **Claude Watcher** from the Applications folder in your home folder.
-4. In System Settings → Privacy & Security → Accessibility, turn it on.
+4. In System Settings → Privacy & Security → Accessibility, turn it on. (macOS 27 moved this: Anthropic's [computer use page](https://code.claude.com/docs/en/computer-use#enable-computer-use) gives the new names. I haven't tried the watcher there.)
 
 Limits: it only watches the chat on screen, doesn't start after a restart, and may need updating when the Claude app changes. It hasn't been fully tested yet; see [TESTING.md](../TESTING.md).
 
@@ -237,11 +257,12 @@ Limits: it only watches the chat on screen, doesn't start after a restart, and m
 
 ## Undo
 
-- **Option 0:** delete the `preferredNotifChannel` line.
+- **Option 0:** type `/config notifChannel=auto` inside Claude Code. This goes back to the normal setting.
+- **Option 1:** turn both **Push** settings off in `/config`, and disconnect with `/remote-control`.
 - **Part A, plugin:** run `claude plugin uninstall reply-sound@aa-ai-guide`.
 - **Part A, installer:** run it again with `--uninstall`.
 - **Part A, edited by hand:** remove the `"hooks"` section from `~/.claude/settings.json` (or restore your backup with `cp ~/.claude/settings.before-chapter-2.json ~/.claude/settings.json`), then restart Claude Code.
 - **Part B:** on `chrome://extensions`, click **Remove** on the extension.
 - **Part C:** quit `watcher` in Activity Monitor, delete "Claude Watcher" from the Applications folder in your home folder, and remove it from the Accessibility list.
 
-Sources: [hooks guide](https://code.claude.com/docs/en/hooks-guide), [terminal setup](https://code.claude.com/docs/en/terminal-config)
+Sources: [hooks guide](https://code.claude.com/docs/en/hooks-guide), [when each alert fires](https://code.claude.com/docs/en/hooks#notification), [terminal setup](https://code.claude.com/docs/en/terminal-config), [Remote Control](https://code.claude.com/docs/en/remote-control)

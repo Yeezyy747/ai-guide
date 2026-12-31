@@ -1,7 +1,8 @@
 """Repo health check, run on every change by .github/workflows/checks.yml.
 
 Checks that:
-- every .json file is valid JSON
+- every .json file is valid JSON, and so is every ```json example in the guide
+- the hooks printed in Chapter 2 match the file readers download
 - the Chrome extension's manifest is Manifest V3 and every file it uses exists
 - every relative link in the Markdown files points to a file that exists,
   and every #section part points to a real heading
@@ -31,6 +32,25 @@ for p in files("*.json"):
         json.loads(p.read_text())
     except ValueError as e:
         errors.append(f"{p.relative_to(ROOT)}: invalid JSON ({e})")
+
+# JSON examples in the guide. Some are only a part of a settings file, so
+# those are checked with { } put around them.
+def examples(md):
+    for block in re.findall(r"^ *```json *\n(.*?)^ *```", md.read_text(), flags=re.S | re.M):
+        for text in (block, "{" + block + "}"):
+            try:
+                yield json.loads(text)
+                break
+            except ValueError as e:
+                error = e
+        else:
+            errors.append(f"{md.relative_to(ROOT)}: invalid JSON example ({error})")
+
+
+printed = {md: list(examples(md)) for md in files("*.md")}
+hooks = json.loads((ROOT / "02-reply-sound" / "claude-code-hooks.json").read_text())
+if hooks not in printed[ROOT / "02-reply-sound" / "README.md"]:
+    errors.append("02-reply-sound/README.md: the printed hooks differ from claude-code-hooks.json")
 
 # 2. Extension manifest
 ext = ROOT / "02-reply-sound" / "chrome-extension"

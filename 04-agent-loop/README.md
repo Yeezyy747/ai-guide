@@ -18,6 +18,26 @@ When you ask for something big in one go, Claude can call it done without checki
 4. A new helper that didn't build anything tests the result against the checks.
 5. It fixes what failed and tests again, at most 3 times, then tells you what passed and what didn't.
 
+## What Claude Code now does by itself
+
+Three built-in commands cover part of this. You type them inside Claude Code:
+
+| Command | What it does | What this skill adds |
+|---------|--------------|----------------------|
+| `/goal` | You say what "finished" means, and Claude keeps going until it's met. After each reply a second, smaller AI reads the conversation and decides | That second AI only reads what Claude said. It runs nothing itself. This skill has a fresh helper try the result |
+| `/verify` | Runs your app to check that a change works | It checks once. This skill also fixes and tests again, up to 3 times |
+| `/batch` | Splits one very big change into 5 to 30 helpers, after you approve the plan | It's built for large code projects. This skill suits small tasks |
+
+**Which one?** Start with `/goal` when you can say in one sentence how you'd know it's done. Use this skill when you want to see the checks and the plan before anything is built.
+
+A `/goal` you could try:
+
+```
+/goal tip.html works as a tip calculator, and you have shown me three worked examples with the right answers, or stop after 5 turns
+```
+
+Always give it a limit, like "stop after 5 turns", so it can't run on and use up your plan. `/goal clear` stops it.
+
 ## Before you start
 
 - Claude Code installed and signed in ([Chapter 0](../00-getting-started/README.md)).
@@ -32,7 +52,7 @@ mkdir -p ~/.claude/skills/agent-build-test-loop
 curl -fsSL https://raw.githubusercontent.com/Yeezyy747/ai-guide/main/04-agent-loop/SKILL.md -o ~/.claude/skills/agent-build-test-loop/SKILL.md
 ```
 
-3. Start Claude Code again (type `/exit` if it's open, then `claude`).
+3. Claude Code usually notices a new skill by itself. If it's open and the skill doesn't appear, type `/reload-skills`, or `/exit` and start `claude` again.
 
 Or install it as a plugin instead (use one method, not both):
 
@@ -67,7 +87,7 @@ Typing `/` and the skill's name runs it straight away. You can also just write `
 
 | What you see | Why | Fix |
 |--------------|-----|-----|
-| The skill isn't in the `/` menu | Claude Code was already running when you added it, or the file is in the wrong place | Run `ls ~/.claude/skills/agent-build-test-loop`; you should see `SKILL.md`. Then `/exit` and start `claude` again |
+| The skill isn't in the `/` menu | Claude Code hasn't noticed it yet, or the file is in the wrong place | Run `ls ~/.claude/skills/agent-build-test-loop`; you should see `SKILL.md`. Then type `/reload-skills` inside Claude Code |
 | `curl: (22) ... 404` | The download address was mistyped | Copy the command again from the grey box |
 | It uses up your limit quickly | Each helper is a separate copy of Claude | Use it for bigger tasks, and plain requests for small ones |
 
@@ -78,3 +98,5 @@ Typing `/` and the skill's name runs it straight away. You can also just write `
 ## Example
 
 We used it to test Chapter 2's Chrome extension on a mock page. All 5 checks passed, and the tester still found bugs (a chime right after answering a prompt, hidden buttons counting as prompts). They were fixed and the checks re-run.
+
+Sources: [goal](https://code.claude.com/docs/en/goal), [skills](https://code.claude.com/docs/en/skills), [commands](https://code.claude.com/docs/en/commands)

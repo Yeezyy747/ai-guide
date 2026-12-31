@@ -2,6 +2,23 @@
 
 Notable changes to this guide, newest first.
 
+## 1.3.0 (2026-12-31)
+
+Every chapter re-checked against Anthropic's current docs. Claude Code 2.1.358 is still the newest version.
+
+- **New page, [Do you still need this?](BUILT-IN.md):** what Claude now does by itself, setup by setup, and when this guide's version is still worth using
+- **Chapter 2, new:** alerts on your phone, using Claude Code's own Remote Control
+- **Chapter 2:** the built-in bell is now one line typed inside Claude Code, with no file to edit. Explains when each alert fires: the bell about a minute after Claude finishes, permission alerts after about 6 seconds. Points to the built-in alerts in claude.ai and the Claude app
+- **Chapter 3, fixed:** the "needs you" sound and banner also went off about a minute after every finished reply. They now go off only for permission questions
+- **Chapters 1 and 3, fixed:** the `.env` rules covered only the top folder of a project. They now cover the folders inside it too
+- **Chapter 1, fixed:** `/sandbox` turns the sandbox on for one project, not everywhere. Adds how to turn it on everywhere, and `/permissions` as the quick way to add a rule
+- **Chapter 4:** compares the skill with the built-in `/goal`, `/verify` and `/batch`. A new skill no longer needs a restart
+- **Chapter 6:** `CLAUDE.local.md` also stops Claude Code from reading `AGENTS.md`
+- FAQ, fixed: hooks also run in the Claude app's Code tab
+- Checks: every settings snippet in the guide must be valid JSON, and Chapter 2's hooks must match the file you download. The robots use newer GitHub actions, because the old ones ran on a retired version of Node.js
+
+If you copied Chapter 1's or 3's rules or Chapter 3's sounds before today, copy them again to get the fixes.
+
 ## 1.2.2 (2026-12-30)
 
 - Chapter 4 is now a full short lesson: what it does, a practice task, how to check the skill loaded, common problems and undo

@@ -45,6 +45,8 @@ Every technical word used in this guide, in plain English. If a word confuses yo
 - **Hook:** a command Claude Code runs automatically at a certain moment.
 - **Event:** the moment that triggers a hook. `Stop` means "Claude finished replying"; `Notification` means "Claude needs you".
 - **Skill:** a saved set of instructions Claude Code can reuse, kept in a `SKILL.md` file (Chapter 4).
+- **Goal:** what you type after `/goal` to tell Claude Code when it's allowed to stop (Chapter 4).
+- **Remote Control:** a Claude Code feature that lets you see and steer a session on your Mac from the Claude app or website.
 - **Subagent (helper):** a separate copy of Claude that Claude Code starts to handle one part of a bigger task.
 - **Slash command:** a command you type inside Claude Code that starts with `/`, like `/permissions` or `/hooks`.
 - **Prompt injection:** hidden instructions in a web page, file or email that try to trick an AI into doing something you didn't ask. It's the main reason to be careful with broad permissions.
@@ -71,7 +73,8 @@ Every technical word used in this guide, in plain English. If a word confuses yo
 
 ## Your Mac's privacy settings
 
-- **Accessibility access:** a permission in System Settings → Privacy & Security that lets an app read and control other apps' windows. The Mac app watcher in Chapter 2 needs it.
+- **Accessibility access:** a permission in System Settings → Privacy & Security that lets an app read and control other apps' windows. The Mac app watcher in Chapter 2 needs it. macOS 27 gives it a new name and place.
+- **Push notification:** an alert that an app sends to your phone, even when you're not using the app.
 - **Notifications:** the banners in the top-right of your screen. Each app needs its own switch in System Settings → Notifications.
 
 ## Testing

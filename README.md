@@ -16,7 +16,7 @@ Want a chime and a banner when Claude Code finishes or needs you? On a Mac with 
 curl -fsSL https://raw.githubusercontent.com/Yeezyy747/ai-guide/main/02-reply-sound/install.py -o ~/Downloads/install-claude-sounds.py && python3 ~/Downloads/install-claude-sounds.py
 ```
 
-The first part downloads a small script and the second part runs it. It adds two sounds to your Claude Code settings, saves a backup first and leaves your permissions alone. [Read the script](02-reply-sound/install.py) before you run it. To remove the sounds:
+The first part downloads a small script and the second part runs it. It adds two sounds to your Claude Code settings, saves a backup first and leaves your permissions alone. [Read the script](02-reply-sound/install.py) before you run it. Only want a simple bell, or an alert on your phone? Claude Code can now do both [without a script](02-reply-sound/README.md#option-0-the-built-in-bell-no-install). To remove the sounds:
 
 ```bash
 python3 ~/Downloads/install-claude-sounds.py --uninstall
@@ -33,19 +33,23 @@ claude plugin install reply-sound@aa-ai-guide
 
 To remove: `claude plugin uninstall reply-sound@aa-ai-guide`. [Chapter 3](03-next-ideas/README.md#6-share-your-setup-as-a-plugin) explains plugins.
 
+## What's built in now
+
+Claude changes fast, and some of what this guide teaches is now partly built in. [Do you still need this?](BUILT-IN.md) goes through every setup and says when the built-in version is enough.
+
 ## Contents
 
 | # | Chapter | What you get | Time |
 |---|---------|--------------|------|
 | 0 | [Getting started](00-getting-started/README.md) | Terminal basics, installing Claude Code, your first session | 20 min |
 | 1 | [Expanding Claude Code's permissions](01-claude-code-permissions/README.md) | Auto and Manual mode, your own allow and deny rules, and the sandbox | 20 min |
-| 2 | [A sound when Claude finishes](02-reply-sound/README.md) | A chime when Claude Code or claude.ai finishes a reply or needs you | 15 min |
+| 2 | [A sound when Claude finishes](02-reply-sound/README.md) | A chime when Claude Code or claude.ai finishes a reply or needs you, or an alert on your phone | 15 min |
 | 3 | [Next ideas to try](03-next-ideas/README.md) | Banners, spoken alerts, per-project permissions, a "never do this" list | 5 min each |
-| 4 | [Build-and-test agent loop](04-agent-loop/README.md) | Claude splits a task among helpers, then tests and fixes the result | 5 min |
+| 4 | [Build-and-test agent loop](04-agent-loop/README.md) | Claude splits a task among helpers, then tests and fixes the result. Plus the built-in `/goal` | 5 min |
 | 5 | [Claude in Chrome across tabs](05-chrome-tabs/README.md) | Share several tabs with Claude, and stay safe from tricky pages | 10 min |
 | 6 | [One setup for every AI](06-one-setup/README.md) | One instructions file and one skill for Claude Code and Codex | 10 min |
 
-**Help pages:** [Safety](SAFETY.md) · [What's tested](TESTING.md) · [Glossary](GLOSSARY.md) · [FAQ](FAQ.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+**Help pages:** [Do you still need this?](BUILT-IN.md) · [Safety](SAFETY.md) · [What's tested](TESTING.md) · [Glossary](GLOSSARY.md) · [FAQ](FAQ.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 ## How to use this guide
 
@@ -89,6 +93,7 @@ ai-guide/
 ├── 06-one-setup/                One instructions file and skill for several AIs
 ├── plugins/  .claude-plugin/    The same setups as installable Claude Code plugins
 ├── AGENTS.md  CLAUDE.md         Notes for AI tools that edit this repo
+├── BUILT-IN.md                  What Claude now does by itself, setup by setup
 ├── SAFETY.md  TESTING.md  GLOSSARY.md  FAQ.md  TROUBLESHOOTING.md
 ├── tests/  scripts/             Automated checks (see TESTING.md)
 ├── stats/  ANALYTICS.md         The repo's saved view counts and how they're collected

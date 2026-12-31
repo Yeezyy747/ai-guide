@@ -20,7 +20,7 @@ Start with the general checks, then jump to the chapter you're on.
    claude doctor
    ```
 
-   It lists install problems and settings it couldn't read.
+   It lists install problems and settings it couldn't read. Typing `/doctor` inside Claude Code goes further: it also offers to fix what it finds, and asks you first.
 
 4. **See what Claude Code actually loaded:** inside Claude Code, run `/permissions` (for Chapter 1) or `/hooks` (for Chapter 2).
 
@@ -44,6 +44,7 @@ Start with the general checks, then jump to the chapter you're on.
 | 1: Permissions | [Common problems](01-claude-code-permissions/README.md#common-problems) |
 | 2: Reply sound, Claude Code hooks | [Part A problems](02-reply-sound/README.md#part-a-problems) |
 | 2: Reply sound, Chrome extension | [Part B problems](02-reply-sound/README.md#part-b-problems) |
+| 4: Agent loop | [Common problems](04-agent-loop/README.md#common-problems) |
 | 5: Claude in Chrome | [Common problems](05-chrome-tabs/README.md#common-problems) |
 | 6: One setup for every AI | [Common problems](06-one-setup/README.md#common-problems) |
 | Traffic stats | [Test it](ANALYTICS.md#step-3-test-it) |

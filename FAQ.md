@@ -3,6 +3,9 @@
 **Do I need to know how to code?**
 No. Every step gives you the exact text to copy. [Chapter 0](00-getting-started/README.md) teaches the few Terminal commands you need.
 
+**Doesn't Claude do some of this by itself now?**
+Yes, and more each month. [Do you still need this?](BUILT-IN.md) goes through the guide's setups one by one and says when the built-in version is enough.
+
 **Does this work on Windows?**
 Not as written. The sound commands (`afplay`, `say`, `osascript`) are Mac-only, and the Terminal steps assume a Mac. Claude Code itself does run on Windows, so the permission rules in Chapter 1 work there; only the file paths and sound commands differ.
 
@@ -25,7 +28,7 @@ A typo in `settings.json` makes Claude Code ignore or complain about the file; i
 No. Updates don't touch `~/.claude/settings.json`.
 
 **Do the hooks work in the Claude desktop app or on claude.ai?**
-The hooks in Chapter 2 run in Claude Code. For claude.ai in Chrome, use the extension in Chapter 2, Part B. For the desktop app's chat, see the experimental watcher in Part C.
+Anthropic's docs say hooks also run in the desktop app's **Code** tab, though that hasn't been tested here. That tab already shows its own notification when a session finishes, so you may not need them there. They don't run in normal chats: for claude.ai in Chrome, see Chapter 2, Part B, and for the desktop app's chat, Part C.
 
 **Has all of this been tested?**
 Most of it, but not everything. [TESTING.md](TESTING.md) lists what robots check on every change, what I tested by hand, and what hasn't been tested yet.

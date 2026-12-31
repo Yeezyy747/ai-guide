@@ -9,7 +9,7 @@ In auto mode a second AI, called a **classifier**, checks actions and blocks one
 1. **Know which mode you're in.** The bottom of the screen says `⏵⏵ auto mode on` or `⏸ manual mode on`. `Shift + Tab` switches.
 2. **Add deny rules** for things that must never happen. They work in every mode (see Chapter 1).
 3. **Add ask rules** for things you want to see first, like `Bash(git push *)`. Claude asks even in auto mode.
-4. **Turn on the sandbox** with `/sandbox` ([how, and its limits](01-claude-code-permissions/README.md#a-second-wall-the-sandbox)).
+4. **Turn on the sandbox** with `/sandbox`, once in each project ([how, and its limits](01-claude-code-permissions/README.md#a-second-wall-the-sandbox)).
 5. **Use Manual mode for anything sensitive:** accounts, money, other people's files, or instructions copied from a stranger.
 
 To always start in Manual mode, put this in `~/.claude/settings.json`:
@@ -37,17 +37,21 @@ Sources: [permission modes](https://code.claude.com/docs/en/permission-modes), [
 ## How to keep it under control
 
 1. **Allow tools by name, not everything.** `"mcp__puppeteer__*"` allows one server's tools. A bare `"*"` allow is ignored by Claude Code anyway, and that is a good thing.
-2. **Deny the dangerous things outright.** Deny rules always win over allow rules. Examples: `"Bash(rm -rf *)"`, `"Bash(curl *)"`, `"Read(./.env)"`, `"Read(~/.ssh/**)"`.
+2. **Deny the dangerous things outright.** Deny rules always win over allow rules. Examples: `"Bash(rm -rf *)"`, `"Bash(curl *)"`, `"Read(.env)"`, `"Read(~/.ssh/**)"`.
 3. **Use `ask` for actions you want to see first,** like `"Bash(git push *)"`.
 4. **Keep powerful settings per project** in `.claude/settings.local.json` (not committed to git) instead of in your global `~/.claude/settings.json`, so they only apply where you chose.
 5. **Lock yourself out of bypass mode** if you never want it: set `"disableBypassPermissionsMode": "disable"` under `permissions`.
 6. **Watch the first runs.** Stay at the keyboard the first few times you use new permissions.
-7. **Undo is one edit away.** Delete the rule from settings.json and restart Claude Code.
+7. **Undo is one edit away.** Remove the rule in `/permissions`, or delete it from settings.json and restart Claude Code.
 
 ## Add-ons that can see your screen
 
 - **The Chrome extension (Chapter 2, Part B)** reads the claude.ai page to tell when Claude is replying. It only runs on claude.ai, keeps nothing, and sends nothing anywhere: there's no network code in it. You can read all of it in [chrome-extension/](02-reply-sound/chrome-extension/README.md).
 - **The Mac app watcher (Chapter 2, Part C)** needs Accessibility access, which lets an app read and control other apps. It switches on the Claude app's accessibility mode so it can read the window, and never clicks or types. Only turn it on if you're comfortable with that, and read [main.swift](02-reply-sound/mac-app-watcher/main.swift) first.
+
+## Phone alerts and Remote Control
+
+Chapter 2's phone alerts use **Remote Control**, which lets you steer Claude Code on your Mac from the Claude app. Anyone signed in to your Claude account could do the same while it's on. Keep that account to yourself, and disconnect with `/remote-control` when you don't need it.
 
 ## Never commit secrets
 

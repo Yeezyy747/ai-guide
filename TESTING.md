@@ -9,6 +9,7 @@ GitHub Actions (GitHub's built-in robot) runs these each time the repo changes. 
 | Check | What it proves | File |
 |-------|----------------|------|
 | JSON check | Every settings and manifest file is valid JSON, so copying it won't break your settings | [scripts/check_repo.py](scripts/check_repo.py) |
+| Settings snippets | Every settings example printed in the guide is valid JSON, and the hooks printed in Chapter 2 match the file you download | [scripts/check_repo.py](scripts/check_repo.py) |
 | Extension files | The extension is Manifest V3 (Chrome's current extension format) and every file it uses is there | [scripts/check_repo.py](scripts/check_repo.py) |
 | Links | Every link between pages in this guide goes to a file, and every `#section` link goes to a real heading | [scripts/check_repo.py](scripts/check_repo.py) |
 | Plugins | Both plugins and the marketplace list pass `claude plugin validate`, and their files match the chapter copies | [checks.yml](.github/workflows/checks.yml), [scripts/check_repo.py](scripts/check_repo.py) |
@@ -38,11 +39,12 @@ cd tests && npm install && npm test
 
 - Adding this repo as a marketplace and installing and removing both plugins, in a throwaway home folder, with Claude Code 2.1.358.
 - The Chapter 6 commands that create the skill and the link.
+- `/config notifChannel=terminal_bell` and `/config notifChannel=auto` (Chapter 2, Option 0): Claude Code saves and resets the setting. Whether you hear the bell needs a real Mac.
 
 ## Not tested yet
 
 - **Plugin sounds on a real Mac,** and **Chapter 6 with Codex.**
-- **The built-in bell (Chapter 2, Option 0), the sandbox steps (Chapter 1) and the Chapter 5 safety steps:** written from Anthropic's docs.
+- **Hearing the built-in bell (Chapter 2, Option 0), the phone alerts (Chapter 2, Option 1), claude.ai's Response completions switch, `/goal` (Chapter 4), the sandbox steps (Chapter 1) and the Chapter 5 safety steps:** written from Anthropic's docs.
 - **The one-command installer on a real Mac:** only checked by the automated test above, on Linux.
 - **Chapters 0, 1, 3, 4, 5 and 6, start to finish:** not yet re-checked step by step by hand.
 - **Chapter 2 Part C:** the Mac app watcher as a whole, until I've re-checked it by hand.

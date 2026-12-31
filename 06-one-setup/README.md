@@ -18,6 +18,8 @@ Claude Code is one AI coding tool. OpenAI's **Codex** is another. If you use mor
 | Instructions file | `CLAUDE.md`, or `AGENTS.md` when there's no `CLAUDE.md` | `AGENTS.md` |
 | Project skills folder | `.claude/skills/` | `.agents/skills/` |
 
+**Is this built in now?** Partly. Claude Code reads `AGENTS.md` by itself, so Step 1 is often all you need for instructions. It doesn't look in `.agents/`, so sharing a skill still takes the link in Step 4. If you're moving to Claude Code for good, `/import codex` copies your Codex setup over instead. That's a one-time copy, so later changes don't carry across.
+
 ## Before you start
 
 - A project folder. For practice: `mkdir ~/one-setup-practice && cd ~/one-setup-practice`
@@ -32,13 +34,13 @@ This makes a file called `AGENTS.md` with three lines. Change them to whatever y
 
 ## Step 2: Mind the trap
 
-Claude Code (version 2.1.277 or newer) reads `AGENTS.md` **only if** there's no `CLAUDE.md` in that folder or the folders above it. If you have both, add this line to your `CLAUDE.md` so it reads both:
+Claude Code (version 2.1.277 or newer) reads `AGENTS.md` **only if** there's no `CLAUDE.md` or `CLAUDE.local.md` in that folder or the folders above it. (Your personal `~/.claude/CLAUDE.md` doesn't count.) If you have both, add this line to your `CLAUDE.md` so it reads both:
 
 ```
 @AGENTS.md
 ```
 
-No `CLAUDE.md`? Skip this step.
+No `CLAUDE.md`? Skip this step. To see which files Claude Code loaded, type `/memory` inside it.
 
 ## Step 3: Make one skill
 
@@ -71,8 +73,8 @@ You should see your skill. Then start `claude` (or `codex`) in this folder and a
 | What you see | Why | Fix |
 |--------------|-----|-----|
 | `No such file or directory` from `cat` | The link points to the wrong place | Delete `.claude/skills/explain-simply` with `rm` and run Step 4 again from the project folder |
-| Claude ignores `AGENTS.md` | A `CLAUDE.md` exists here or higher up | Add the `@AGENTS.md` line |
-| The skill doesn't show up | The session started before the folder existed | Exit and start again |
+| Claude ignores `AGENTS.md` | A `CLAUDE.md` or `CLAUDE.local.md` exists here or higher up | Add the `@AGENTS.md` line |
+| The skill doesn't show up in Claude Code | It hasn't noticed the new folder yet | Type `/reload-skills`, or exit and start again |
 | Codex doesn't use the skill on its own | Newer Codex versions list skills by name only | Type `$` in Codex and pick the skill, or give it a name that says what it does |
 
 ## Undo

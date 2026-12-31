@@ -15,27 +15,31 @@ New to any word here? Check the [Glossary](../GLOSSARY.md).
 
 ## 1. Different sounds for "done" and "needs you"
 
-Give the two events different sounds so you know, without looking, whether Claude finished or is waiting on you. In your `hooks` section:
+Give the two events different sounds so you know, without looking, whether Claude finished or is waiting on you.
+
+**Did Chapter 2, Part A? You already have this.** To pick other sounds, change `Glass.aiff` or `Sosumi.aiff` in those hooks. Starting from nothing, put this in your `hooks` section:
 
 ```json
 "Stop": [
   { "matcher": "", "hooks": [ { "type": "command", "command": "afplay /System/Library/Sounds/Glass.aiff" } ] }
 ],
 "Notification": [
-  { "matcher": "", "hooks": [ { "type": "command", "command": "afplay /System/Library/Sounds/Sosumi.aiff" } ] }
+  { "matcher": "permission_prompt", "hooks": [ { "type": "command", "command": "afplay /System/Library/Sounds/Sosumi.aiff" } ] }
 ]
 ```
+
+`permission_prompt` matters. With an empty `matcher`, `Notification` also fires about a minute after every finished reply, so you'd hear "needs you" when Claude is only done.
 
 Run `ls /System/Library/Sounds` to see every sound you can pick.
 
 ## 2. A pop-up banner, not just a sound
 
-Useful when your volume is off. This uses `osascript`, a built-in Mac command that can show notifications:
+Useful when your volume is off. Chapter 2, Part A already includes a banner; this is the banner on its own. It uses `osascript`, a built-in Mac command that can show notifications:
 
 ```json
 "Notification": [
   {
-    "matcher": "",
+    "matcher": "permission_prompt",
     "hooks": [
       { "type": "command", "command": "osascript -e 'display notification \"Claude Code needs your attention\" with title \"Claude Code\"'" }
     ]
@@ -76,8 +80,8 @@ Deny rules always win over allow rules, so a short deny list is a good backstop.
 ```json
 "permissions": {
   "deny": [
-    "Read(./.env)",
-    "Read(./.env.*)",
+    "Read(.env)",
+    "Read(.env.*)",
     "Read(~/.ssh/**)",
     "Bash(rm -rf *)",
     "Bash(git push --force *)"
@@ -87,7 +91,7 @@ Deny rules always win over allow rules, so a short deny list is a good backstop.
 
 | Rule | Protects you from |
 |------|-------------------|
-| `Read(./.env)`, `Read(./.env.*)` | Claude reading files that usually hold passwords and API keys |
+| `Read(.env)`, `Read(.env.*)` | Claude reading files that usually hold passwords and API keys, in your project folder or any folder inside it |
 | `Read(~/.ssh/**)` | Claude reading the keys to your GitHub and servers |
 | `Bash(rm -rf *)` | Permanent folder deletion |
 | `Bash(git push --force *)` | Overwriting work on GitHub that can't easily be recovered |

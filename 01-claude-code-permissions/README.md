@@ -53,6 +53,15 @@ Which file you put the rules in decides where they apply:
 
 This chapter uses the first one, your personal settings file.
 
+### The built-in shortcuts
+
+Claude Code can now do parts of this for you:
+
+- **`/permissions`** lists your rules and lets you add or remove one without opening the file. It's the easiest way to add a single rule.
+- **`/fewer-permission-prompts`** looks at what you've been asked before and suggests a list of safe commands to allow, for one project.
+
+Editing the file, as below, is still worth learning: you see every rule at once, and you can back it up, copy it and undo it.
+
 ## Before you start
 
 You need:
@@ -117,7 +126,7 @@ Type `/exit` to leave Claude Code.
 
 <!-- SCREENSHOT 1-3: The /mcp list inside Claude Code, with the typing/clicking server visible. Save as images/1-3-mcp-list.png -->
 
-> **Using the built-in `computer-use` server?** A permission rule doesn't remove all its prompts. Claude Code still asks you to approve each app once per session, and it limits what Claude can do in some apps: browsers are view-only, and Terminal and code editors are click-only. You also need macOS 14 or newer, and you turn the server on in `/mcp` first. See Anthropic's [computer use docs](https://code.claude.com/docs/en/computer-use).
+> **Using the built-in `computer-use` server?** A permission rule doesn't remove all its prompts. Claude Code still asks you to approve each app once per session, and it limits what Claude can do in some apps: browsers are view-only, and Terminal and code editors are click-only. You also need macOS 14 or newer, and you turn the server on in `/mcp` first. On macOS 27, the Mac permission it needs has moved to a new place in System Settings. See Anthropic's [computer use docs](https://code.claude.com/docs/en/computer-use).
 
 ## Step 4: Add the permissions
 
@@ -135,7 +144,7 @@ If your file is empty, paste this whole block in. Replace `computer-use` with yo
       "Bash(git push *)"
     ],
     "deny": [
-      "Read(./.env)",
+      "Read(.env)",
       "Read(~/.ssh/**)",
       "Bash(rm -rf *)"
     ]
@@ -156,7 +165,7 @@ If your file already has content, add only the `"permissions": { ... }` part ins
 | `"ask": [` ... `],` | Things Claude must always ask about, even if something else allows them. |
 | `"Bash(git push *)"` | Running any `git push` command in Terminal (uploading code to GitHub). Worth checking every time. |
 | `"deny": [` ... `]` | Things Claude may never do. No comma after `]` because it's the last list. |
-| `"Read(./.env)"` | Never read a `.env` file in your project. These often hold passwords and API keys. |
+| `"Read(.env)"` | Never read a `.env` file in the folder you started Claude Code in, or in any folder inside it. These often hold passwords and API keys. (`Read(./.env)`, with `./`, covers only the top folder.) |
 | `"Read(~/.ssh/**)"` | Never read anything in your `.ssh` folder, which holds the keys to your servers and GitHub. `**` means "every file in every subfolder". |
 | `"Bash(rm -rf *)"` | Never run `rm -rf`, the command that deletes folders permanently without asking. |
 
@@ -227,20 +236,30 @@ Give Claude only as much as the task needs:
 
 A **sandbox** is a fenced-off area that your Mac puts around the Terminal commands Claude runs. Even if a command gets approved, it can't write outside the fence. On a Mac there's nothing to install.
 
-1. Inside Claude Code, type `/sandbox` and press `Return`.
+1. Start Claude Code in your project's folder, type `/sandbox` and press `Return`.
 2. On the **Mode** tab, choose **Sandbox commands, with regular permissions**. Your rules still decide what gets asked.
 3. If you use auto mode, type `/exit` and start `claude` again.
+
+This turns it on for **that project only**. Do it again in other projects, or turn it on everywhere by adding this to `~/.claude/settings.json`:
+
+```json
+{
+  "sandbox": {
+    "enabled": true
+  }
+}
+```
 
 With it on, commands can write only to the folder you started Claude Code in, plus a temporary folder.
 
 Know what it doesn't do:
 
-- Commands can still **read** most of your files, including many passwords and keys stored in files.
+- Commands can still **read** most of your files. Since version 2.1.341 the sandbox hides some common key folders, such as most of `~/.ssh`, but not every password or key you have stored in a file.
 - It only covers Terminal commands. Hooks, add-on tools (MCP servers) and tools that type and click run outside it.
 - If a command is blocked, Claude can ask to run it again outside the sandbox. In auto mode that can happen without asking you. To stop it, turn on **Strict sandbox mode** on the **Overrides** tab of `/sandbox`.
 - Anthropic says it is **not a security boundary**: it catches mistakes, not a determined attacker.
 
-To turn it off, run `/sandbox` and choose **No sandbox**. Details: [sandboxing docs](https://code.claude.com/docs/en/sandboxing).
+To turn it off, run `/sandbox` in that project and choose **No sandbox** (and delete the `"sandbox"` part if you added it to your settings file). Details: [sandboxing docs](https://code.claude.com/docs/en/sandboxing).
 
 ## Undo
 

@@ -18,6 +18,8 @@ claude plugin validate .
 
 - `plugins/reply-sound/hooks/hooks.json` must match `02-reply-sound/claude-code-hooks.json`.
 - `plugins/build-and-test/skills/agent-build-test-loop/SKILL.md` must match `04-agent-loop/SKILL.md`.
+- The hooks shown in `02-reply-sound/README.md` must match `02-reply-sound/claude-code-hooks.json`.
+- When a chapter's setup changes, or Claude adds a feature that overlaps with it, update [BUILT-IN.md](BUILT-IN.md).
 - Add user-visible changes to [CHANGELOG.md](CHANGELOG.md).
 
 ## Never

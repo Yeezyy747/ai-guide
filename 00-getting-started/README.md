@@ -10,6 +10,8 @@ Never opened Terminal before? Start here. By the end you'll know the handful of 
 
 New to any word here? Check the [Glossary](../GLOSSARY.md).
 
+> **Rather not use Terminal?** Anthropic's [desktop app](https://code.claude.com/docs/en/desktop-quickstart) runs Claude Code in a normal window. This guide uses Terminal, because that's where most of its setups live.
+
 ## Part 1: Terminal in 10 minutes
 
 ### Open Terminal
@@ -149,6 +151,9 @@ These start with `/` and only work inside a Claude Code session:
 | `/permissions` | Shows what Claude is allowed to do |
 | `/hooks` | Shows your hooks (Chapter 2) |
 | `/mcp` | Shows connected add-ons (MCP servers) |
+| `/config` | Opens your settings, so you can change many of them without editing a file |
+| `/doctor` | Checks your setup and offers to fix problems |
+| `/powerup` | Short built-in lessons that show you what Claude Code can do |
 | `/exit` | Leaves Claude Code |
 
 ## Common problems
@@ -164,4 +169,4 @@ These start with `/` and only work inside a Claude Code session:
 
 Next: [Chapter 1: Expanding Claude Code's permissions](../01-claude-code-permissions/README.md)
 
-Source: [Claude Code setup docs](https://code.claude.com/docs/en/setup)
+Sources: [Claude Code setup docs](https://code.claude.com/docs/en/setup), [commands](https://code.claude.com/docs/en/commands)

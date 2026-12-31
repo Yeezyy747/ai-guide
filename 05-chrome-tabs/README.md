@@ -12,7 +12,7 @@ A web page, email or document can contain hidden instructions written for an AI,
 
 - **Use a separate Chrome profile.** A profile is like a second copy of Chrome with its own logins. Click your profile picture (top right of Chrome), add a new one, install the extension there, and sign in only to what Claude needs.
 - **Keep it away from money, health and password pages.**
-- **Know the approval mode.** The new side panel starts in **Automatically approve**: Claude checks each action itself and asks only when something needs you. To approve every step yourself, open the drop-down by the chat box and pick **Manually approve**. Do that until you trust it. Never pick **Skip all approvals**.
+- **Know the approval mode.** The new side panel starts in **Automatically approve**: Claude checks each action itself and asks only when something needs you. To approve every step yourself, open the drop-down by the chat box and pick **Manually approve**. Do that until you trust it, and choose **Allow this time only** rather than **Allow all for this website**. Never pick **Skip all approvals**.
 - **Stop if it drifts.** If Claude starts doing something you didn't ask for, stop it.
 
 ## Share several tabs at once
@@ -22,6 +22,10 @@ Claude reads the tab you're on without any setup. To give it more:
 1. Open the Claude side panel.
 2. Drag the other tabs you want to share into Claude's **tab group** (Chrome's coloured bundle of tabs). To select several first, click one and `Shift`-click the last, or `Cmd`-click single tabs.
 3. Ask: `Summarize each tab in this group and list what needs my attention.`
+
+## Get told when it's done
+
+Claude in Chrome can alert you by itself when it finishes or needs your approval, so you don't need Chapter 2 for this. Allow notifications when the extension asks, and make sure **Google Chrome** is on in System Settings → Notifications.
 
 ## Check it worked
 
