@@ -14,6 +14,7 @@ Every chapter re-checked against Anthropic's current docs. Claude Code 2.1.358 i
 - **Chapter 1, fixed:** `/sandbox` turns the sandbox on for one project, not everywhere. Adds how to turn it on everywhere, and `/permissions` as the quick way to add a rule
 - **Chapter 4:** compares the skill with the built-in `/goal`, `/verify` and `/batch`. A new skill no longer needs a restart
 - **Chapter 6:** `CLAUDE.local.md` also stops Claude Code from reading `AGENTS.md`
+- **Chapter 6:** checked in Codex itself for the first time: it loads the instructions file and lists the skill
 - FAQ, fixed: hooks also run in the Claude app's Code tab
 - Checks: every settings snippet in the guide must be valid JSON, and Chapter 2's hooks must match the file you download. The robots use newer GitHub actions, because the old ones ran on a retired version of Node.js
 

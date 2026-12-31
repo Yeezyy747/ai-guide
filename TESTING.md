@@ -38,12 +38,12 @@ cd tests && npm install && npm test
 ## Tested once on Linux (December 2026)
 
 - Adding this repo as a marketplace and installing and removing both plugins, in a throwaway home folder, with Claude Code 2.1.358.
-- The Chapter 6 commands that create the skill and the link.
+- The Chapter 6 commands that create the skill and the link. In that folder, Codex 0.180.0 loaded `AGENTS.md` and listed the skill (checked with `codex debug prompt-input`, without signing in).
 - `/config notifChannel=terminal_bell` and `/config notifChannel=auto` (Chapter 2, Option 0): Claude Code saves and resets the setting. Whether you hear the bell needs a real Mac.
 
 ## Not tested yet
 
-- **Plugin sounds on a real Mac,** and **Chapter 6 with Codex.**
+- **Plugin sounds on a real Mac,** and **using the Chapter 6 skill in a real Codex or Claude Code chat.**
 - **Hearing the built-in bell (Chapter 2, Option 0), the phone alerts (Chapter 2, Option 1), claude.ai's Response completions switch, `/goal` (Chapter 4), the sandbox steps (Chapter 1) and the Chapter 5 safety steps:** written from Anthropic's docs.
 - **The one-command installer on a real Mac:** only checked by the automated test above, on Linux.
 - **Chapters 0, 1, 3, 4, 5 and 6, start to finish:** not yet re-checked step by step by hand.
