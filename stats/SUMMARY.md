@@ -1,4 +1,4 @@
-# Traffic summary (updated 2026-12-30)
+# Traffic summary (updated 2026-12-31)
 
 | Stat | All time (since tracking began) |
 |---|---|
